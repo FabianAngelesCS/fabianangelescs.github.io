@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Fabián Cruz Silva — Full Stack Developer. I turn business problems into working software. Python · C# · Java. Remote & Freelance.">
+<title>Fabián Cruz Silva — Full Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,700&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --terra:    #B5460F;
+  --terra2:   #D4622A;
+  --sand:     #F5EAD0;
+  --sand2:    #EDD9B0;
+  --cream:    #FAF6EF;
+  --cream2:   #F2E8D8;
+  --cream3:   #E8D8C0;
+  --surface:  #FFFDF8;
+  --bark:     #2C1A0E;
+  --bark2:    #5C3D28;
+  --bark3:    #9A7558;
+  --border:   #DDD0BC;
+  --serif:    'Fraunces', Georgia, serif;
+  --sans:     'Plus Jakarta Sans', system-ui, sans-serif;
+  --mono:     'IBM Plex Mono', monospace;
+  --max:      1060px;
+  --pad:      clamp(1.25rem, 5vw, 3.5rem);
+  --r:        10px;
+}
+[data-theme="dark"] {
+  --terra:    #E8903A;
+  --terra2:   #F0A855;
+  --sand:     #2A1C0E;
+  --sand2:    #382512;
+  --cream:    #110A04;
+  --cream2:   #1C1008;
+  --cream3:   #2A180A;
+  --surface:  #180E06;
+  --bark:     #F5ECD5;
+  --bark2:    #D4B896;
+  --bark3:    #9A7558;
+  --border:   #3D2510;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  background: var(--cream);
+  color: var(--bark);
+  line-height: 1.65;
+  overflow-x: hidden;
+  transition: background .3s, color .3s;
+}
+
+/* ── LANG ── */
+.es { display: none !important; }
+body.lang-es .en { display: none !important; }
+body.lang-es .es { display: revert !important; }
+body.lang-es span.es { display: inline !important; }
+body.lang-es p.es, body.lang-es div.es,
+body.lang-es h1.es, body.lang-es h2.es,
+body.lang-es h3.es, body.lang-es li.es { display: block !important; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: color-mix(in srgb, var(--cream) 90%, transparent);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  transition: background .3s, border-color .3s;
+}
+.nav-in {
+  max-width: var(--max); margin: 0 auto; height: 58px;
+  padding: 0 var(--pad);
+  display: flex; align-items: center; gap: 1.75rem;
+}
+.logo {
+  font-family: var(--serif); font-size: 1.15rem; font-weight: 900;
+  color: var(--bark); text-decoration: none; letter-spacing: -.02em;
+  margin-right: auto;
+}
+.logo span { color: var(--terra2); }
+.nav-links { display: flex; gap: 1.75rem; list-style: none; }
+.nav-links a {
+  font-size: .82rem; font-weight: 500; color: var(--bark3);
+  text-decoration: none; transition: color .2s;
+}
+.nav-links a:hover { color: var(--terra2); }
+.nav-ctrl { display: flex; align-items: center; gap: .6rem; }
+.pill {
+  display: flex; background: var(--cream2); border: 1px solid var(--border);
+  border-radius: 6px; overflow: hidden;
+}
+.pill button {
+  padding: 4px 12px; border: none; background: transparent;
+  color: var(--bark3); font-family: var(--sans); font-size: .76rem;
+  font-weight: 500; cursor: pointer; transition: all .2s;
+}
+.pill button.on { background: var(--terra); color: #fff; }
+.thm {
+  width: 34px; height: 34px; border: 1px solid var(--border);
+  background: var(--cream2); border-radius: 6px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .95rem; color: var(--bark3); transition: all .2s;
+}
+.thm:hover { border-color: var(--terra2); color: var(--terra2); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  padding: calc(58px + 5.5rem) var(--pad) 5rem;
+  display: flex; align-items: center;
+  background: var(--cream); position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 44px 44px; opacity: .3;
+  mask-image: radial-gradient(ellipse 80% 90% at 50% 50%, black 20%, transparent 100%);
+}
+.hero::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 55% 65% at 85% 35%,
+    color-mix(in srgb, var(--terra2) 7%, transparent) 0%, transparent 70%);
+}
+.hero-in {
+  max-width: var(--max); margin: 0 auto; width: 100%;
+  position: relative; z-index: 1;
+}
+.eyebrow {
+  font-family: var(--mono); font-size: .75rem; font-weight: 500;
+  color: var(--terra2); letter-spacing: .13em; text-transform: uppercase;
+  margin-bottom: 1.25rem;
+  opacity: 0; animation: up .55s .1s forwards;
+}
+.eyebrow::before { content: '// '; opacity: .45; }
+h1 {
+  font-family: var(--serif); font-weight: 900;
+  font-size: clamp(3.5rem, 9.5vw, 8rem);
+  line-height: .93; letter-spacing: -.03em;
+  color: var(--bark); margin-bottom: .18em;
+  opacity: 0; animation: up .55s .2s forwards;
+}
+h1 .ac { color: var(--terra2); }
+.tagline {
+  font-family: var(--serif); font-weight: 700;
+  font-size: clamp(1.05rem, 2.5vw, 1.5rem);
+  color: var(--bark2); letter-spacing: -.01em;
+  margin-bottom: 1.5rem; line-height: 1.3;
+  opacity: 0; animation: up .55s .3s forwards;
+}
+.hero-desc {
+  font-size: .95rem; color: var(--bark3); max-width: 500px;
+  line-height: 1.8; margin-bottom: 2rem;
+  opacity: 0; animation: up .55s .4s forwards;
+}
+.actions {
+  display: flex; gap: .75rem; flex-wrap: wrap;
+  opacity: 0; animation: up .55s .5s forwards;
+}
+.btn-p {
+  display: inline-flex; align-items: center; gap: .45rem;
+  background: var(--terra); color: #fff;
+  padding: .68rem 1.6rem; border-radius: 7px;
+  font-family: var(--sans); font-size: .88rem; font-weight: 600;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: all .2s;
+}
+.btn-p:hover { background: var(--terra2); transform: translateY(-2px); box-shadow: 0 8px 24px color-mix(in srgb, var(--terra) 22%, transparent); }
+.btn-o {
+  display: inline-flex; align-items: center; gap: .45rem;
+  background: transparent; color: var(--bark2);
+  padding: .68rem 1.6rem; border-radius: 7px;
+  font-family: var(--sans); font-size: .88rem; font-weight: 500;
+  text-decoration: none; border: 1.5px solid var(--border);
+  cursor: pointer; transition: all .2s;
+}
+.btn-o:hover { border-color: var(--bark3); color: var(--bark); transform: translateY(-2px); }
+.stats {
+  display: flex; gap: 2.5rem; flex-wrap: wrap;
+  margin-top: 3.5rem; padding-top: 2rem;
+  border-top: 1px solid var(--border);
+  opacity: 0; animation: up .55s .65s forwards;
+}
+.sn {
+  font-family: var(--serif); font-weight: 900;
+  font-size: 2.2rem; color: var(--terra); line-height: 1;
+  letter-spacing: -.02em;
+}
+.sl { font-size: .73rem; color: var(--bark3); margin-top: 3px; letter-spacing: .02em; }
+
+/* ── SECTION BASE ── */
+section { padding: 5.5rem var(--pad); }
+.sec { max-width: var(--max); margin: 0 auto; }
+.lbl {
+  font-family: var(--mono); font-size: .7rem; font-weight: 500;
+  color: var(--terra2); letter-spacing: .14em; text-transform: uppercase;
+  margin-bottom: .55rem; display: flex; align-items: center; gap: .5rem;
+}
+.lbl::before { content: ''; display: block; width: 18px; height: 1.5px; background: var(--terra2); }
+h2 {
+  font-family: var(--serif); font-weight: 900;
+  font-size: clamp(1.85rem, 4.5vw, 3rem);
+  line-height: 1.05; letter-spacing: -.025em;
+  color: var(--bark); margin-bottom: .65rem;
+}
+h2 .ac { color: var(--terra2); }
+.intro {
+  font-size: .95rem; color: var(--bark3); max-width: 520px;
+  line-height: 1.8; margin-bottom: 2.75rem;
+}
+hr { border: none; border-top: 1px solid var(--border); }
+
+/* ── ABOUT ── */
+.about { background: var(--cream2); transition: background .3s; }
+.about-g { display: grid; grid-template-columns: 1.1fr .9fr; gap: 3.5rem; align-items: start; }
+.about-txt p { color: var(--bark2); line-height: 1.85; font-size: .95rem; margin-bottom: 1.1rem; }
+.about-txt p:last-child { margin-bottom: 0; }
+.about-txt strong { color: var(--bark); font-weight: 600; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 1.35rem 1.45rem;
+  transition: background .3s, border-color .3s; margin-bottom: .875rem;
+}
+.card:last-child { margin-bottom: 0; }
+.card-t {
+  font-size: .68rem; font-weight: 600; letter-spacing: .11em;
+  text-transform: uppercase; color: var(--bark3); margin-bottom: .875rem;
+  display: flex; align-items: center; gap: .45rem;
+}
+.card-t::before { content: ''; display: inline-block; width: 5px; height: 5px; background: var(--terra2); border-radius: 50%; flex-shrink: 0; }
+.tl { display: flex; flex-direction: column; gap: .65rem; }
+.tl-row { display: flex; gap: .75rem; font-size: .82rem; }
+.tl-yr { font-family: var(--mono); font-size: .69rem; color: var(--terra2); min-width: 34px; padding-top: 2px; }
+.tl-txt { color: var(--bark2); line-height: 1.5; }
+.tl-txt strong { color: var(--bark); font-weight: 500; }
+.chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+.chip { font-size: .78rem; padding: 4px 12px; background: var(--cream2); border: 1px solid var(--border); border-radius: 20px; color: var(--bark2); }
+
+/* ── PROJECTS ── */
+.proj-g { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+.pc {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 1.65rem;
+  display: flex; flex-direction: column; transition: all .22s;
+}
+.pc:hover { border-color: var(--terra2); box-shadow: 0 6px 28px color-mix(in srgb, var(--terra2) 10%, transparent); transform: translateY(-3px); }
+.pc.wide {
+  grid-column: span 2;
+  background: color-mix(in srgb, var(--sand) 25%, var(--surface));
+  border-color: color-mix(in srgb, var(--terra2) 28%, var(--border));
+}
+.badge {
+  display: inline-flex; align-items: center; gap: .3rem;
+  font-size: .65rem; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; border-radius: 4px;
+  padding: 2px 9px; margin-bottom: .8rem; width: fit-content;
+}
+.b-priv { color: var(--bark3); background: var(--cream2); border: 1px solid var(--border); }
+.b-cli  { color: var(--terra); background: color-mix(in srgb, var(--terra) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--terra) 28%, var(--border)); }
+.b-wip  { color: #1a5c8a; background: #e6f4ff; border: 1px solid #b3d9f5; }
+[data-theme="dark"] .b-wip { color: #89c8f0; background: #0c2033; border-color: #1a4a6a; }
+h3 {
+  font-family: var(--serif); font-weight: 700;
+  font-size: 1.25rem; color: var(--bark); margin-bottom: .45rem;
+  letter-spacing: -.015em; line-height: 1.2;
+}
+.pdesc { font-size: .85rem; color: var(--bark2); line-height: 1.75; margin-bottom: 1.1rem; flex: 1; }
+.nums { display: flex; gap: 1.5rem; margin-bottom: 1.1rem; }
+.nn { font-family: var(--serif); font-weight: 900; font-size: 1.4rem; color: var(--terra); line-height: 1; }
+.nl { font-size: .67rem; color: var(--bark3); margin-top: 2px; letter-spacing: .03em; }
+.tags { display: flex; flex-wrap: wrap; gap: .3rem; margin-bottom: 1rem; }
+.tag { font-family: var(--mono); font-size: .65rem; padding: 2px 8px; background: var(--cream2); border: 1px solid var(--border); border-radius: 4px; color: var(--bark3); }
+.plink { font-size: .8rem; font-weight: 500; color: var(--terra); text-decoration: none; display: inline-flex; align-items: center; gap: .3rem; transition: gap .18s; margin-top: auto; }
+.plink:hover { gap: .5rem; }
+
+/* ── SKILLS ── */
+.skills { background: var(--cream2); transition: background .3s; }
+.sk-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 1rem; }
+.sk {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 1.25rem 1.35rem;
+  transition: background .3s, border-color .3s;
+}
+.sk-t {
+  font-size: .67rem; font-weight: 600; letter-spacing: .11em;
+  text-transform: uppercase; color: var(--bark3); margin-bottom: .8rem;
+  display: flex; align-items: center; gap: .45rem;
+}
+.sk-t::before { content: ''; display: inline-block; width: 5px; height: 5px; background: var(--terra2); border-radius: 50%; flex-shrink: 0; }
+
+/* ── CONTACT ── */
+.ct-g { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: start; }
+.ct-txt p { font-size: .95rem; color: var(--bark2); line-height: 1.82; margin-bottom: 1rem; }
+.ct-links { display: flex; flex-direction: column; gap: .8rem; }
+.clink {
+  display: flex; align-items: center; gap: .9rem;
+  padding: 1rem 1.25rem; background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--r);
+  text-decoration: none; color: var(--bark); transition: all .2s;
+}
+.clink:hover { border-color: var(--terra2); background: color-mix(in srgb, var(--terra2) 5%, var(--surface)); transform: translateX(4px); }
+.cicon {
+  width: 38px; height: 38px; display: flex; align-items: center;
+  justify-content: center; background: var(--cream2);
+  border: 1px solid var(--border); border-radius: 7px;
+  font-family: var(--mono); font-size: .82rem; font-weight: 500;
+  color: var(--terra2); flex-shrink: 0;
+}
+.cbody strong { display: block; font-size: .83rem; font-weight: 600; margin-bottom: 1px; color: var(--bark); }
+.cbody span { font-size: .76rem; color: var(--bark3); }
+
+/* ── FOOTER ── */
+footer {
+  padding: 1.75rem var(--pad); border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; flex-wrap: wrap;
+}
+footer p { font-size: .75rem; color: var(--bark3); font-family: var(--mono); }
+footer a { color: var(--terra2); text-decoration: none; }
+.back { font-family: var(--mono); font-size: .73rem; color: var(--bark3); text-decoration: none; transition: color .2s; }
+.back:hover { color: var(--terra2); }
+
+/* ── ANIM ── */
+@keyframes up {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.rev { opacity: 0; transform: translateY(22px); transition: opacity .55s ease, transform .55s ease; }
+.rev.in { opacity: 1; transform: none; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .about-g, .ct-g { grid-template-columns: 1fr; gap: 2rem; }
+  .proj-g { grid-template-columns: 1fr; }
+  .pc.wide { grid-column: span 1; }
+  .stats { gap: 1.75rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <a href="#" class="logo">FCS<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#about"><span class="en">About</span><span class="es">Sobre mí</span></a></li>
+      <li><a href="#projects"><span class="en">Projects</span><span class="es">Proyectos</span></a></li>
+      <li><a href="#skills">Stack</a></li>
+      <li><a href="#contact"><span class="en">Contact</span><span class="es">Contacto</span></a></li>
+    </ul>
+    <div class="nav-ctrl">
+      <div class="pill">
+        <button class="on" id="btn-en" onclick="setLang('en')">EN</button>
+        <button id="btn-es" onclick="setLang('es')">ES</button>
+      </div>
+      <button class="thm" id="thm-btn" onclick="toggleTheme()" aria-label="Toggle theme">☀</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-in">
+    <p class="eyebrow en">Full Stack Developer · Oaxaca, México · Remote & Freelance</p>
+    <p class="eyebrow es">Desarrollador Full Stack · Oaxaca, México · Remoto & Freelance</p>
+
+    <h1 class="en">I<br>BUILD<span class="ac">.</span></h1>
+    <h1 class="es">YO<br>CONSTRUYO<span class="ac">.</span></h1>
+
+    <p class="tagline en">From idea to product, end-to-end.</p>
+    <p class="tagline es">De la idea al producto, end-to-end.</p>
+
+    <p class="hero-desc en">Full Stack Developer with a background in economics. I design, build, and ship software for real clients — Python, C#, or Java — whatever the problem needs.</p>
+    <p class="hero-desc es">Desarrollador Full Stack con formación en economía. Diseño, construyo y entrego software para clientes reales — en Python, C# o Java, según lo que el problema necesite.</p>
+
+    <div class="actions">
+      <a href="#projects" class="btn-p"><span class="en">See my work →</span><span class="es">Ver mi trabajo →</span></a>
+      <a href="#contact" class="btn-o"><span class="en">Get in touch</span><span class="es">Contáctame</span></a>
+    </div>
+
+    <div class="stats">
+      <div><div class="sn">2+</div><div class="sl en">Years in production</div><div class="sl es">Años en producción</div></div>
+      <div><div class="sn">450</div><div class="sl en">Printers automated / mo</div><div class="sl es">Impresoras automatizadas / mes</div></div>
+      <div><div class="sn">50%</div><div class="sl en">Workflow time reduced</div><div class="sl es">Tiempo de flujo reducido</div></div>
+      <div><div class="sn">3</div><div class="sl en">Languages shipped</div><div class="sl es">Lenguajes en producción</div></div>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="sec">
+    <p class="lbl rev"><span class="en">Background</span><span class="es">Quién soy</span></p>
+    <h2 class="rev"><span class="en">The problem comes <span class="ac">first.</span></span><span class="es">El problema <span class="ac">primero.</span></span></h2>
+    <div class="about-g">
+      <div class="about-txt rev">
+        <p class="en">My path into software started with economics at UNAM — and that background changed how I think. I learned to ask <strong>why</strong> a system needs to exist before thinking about <strong>how</strong> to build it. That perspective makes me a different kind of developer.</p>
+        <p class="es">Mi camino al software empezó con economía en la UNAM — y esa formación cambió mi forma de pensar. Aprendí a preguntar <strong>por qué</strong> debe existir un sistema antes de pensar en <strong>cómo</strong> construirlo.</p>
+
+        <p class="en">Today I work at <strong>123 Sourcing</strong>, a 4PL logistics company, where I've built internal systems that reduced workflow time by 50%. I'm currently being evaluated for the tech lead role, coordinating a small dev team on upcoming projects.</p>
+        <p class="es">Hoy trabajo en <strong>123 Sourcing</strong>, empresa de logística 4PL, donde construí sistemas internos que redujeron el tiempo de flujo en 50%. Estoy siendo evaluado para el rol de líder técnico, coordinando un equipo pequeño.</p>
+
+        <p class="en">On the side, I build for <strong>freelance clients</strong>. Two different industries, two different stacks. I own projects from whiteboard to deployment — the problem defines the tool.</p>
+        <p class="es">Por otro lado, construyo para <strong>clientes freelance</strong>. Dos industrias distintas, dos stacks distintos. Soy dueño del proyecto desde el concepto hasta el despliegue — el problema define la herramienta.</p>
+      </div>
+      <div class="rev">
+        <div class="card">
+          <div class="card-t"><span class="en">Career path</span><span class="es">Trayectoria</span></div>
+          <div class="tl">
+            <div class="tl-row"><div class="tl-yr">2025</div><div class="tl-txt"><strong>Dev Accelerator Program</strong> — AI Native + Full Stack</div></div>
+            <div class="tl-row"><div class="tl-yr">2023</div><div class="tl-txt en"><strong>Full Stack Developer</strong> @ 123 Sourcing · growing into tech lead</div><div class="tl-txt es"><strong>Full Stack Developer</strong> en 123 Sourcing · creciendo a líder técnico</div></div>
+            <div class="tl-row"><div class="tl-yr">2022</div><div class="tl-txt en"><strong>Technical Support</strong> @ OFISA SHARP + Oracle ONE</div><div class="tl-txt es"><strong>Soporte Técnico</strong> en OFISA SHARP + Oracle ONE</div></div>
+            <div class="tl-row"><div class="tl-yr">2016</div><div class="tl-txt en"><strong>Economics</strong> at UNAM — where business thinking began</div><div class="tl-txt es"><strong>Economía</strong> en la UNAM — donde empezó el pensamiento de negocio</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-t"><span class="en">Open to</span><span class="es">Disponible para</span></div>
+          <div class="chips">
+            <span class="chip">Remote full-time</span>
+            <span class="chip">Contract</span>
+            <span class="chip">Freelance</span>
+            <span class="chip">Backend</span>
+            <span class="chip">Full Stack</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sec">
+    <p class="lbl rev"><span class="en">Selected Work</span><span class="es">Proyectos</span></p>
+    <h2 class="rev"><span class="en">Built for <span class="ac">real clients.</span></span><span class="es">Para <span class="ac">clientes reales.</span></span></h2>
+    <p class="intro rev en">Not tutorials. Not demos. Every project here was built to solve a real business problem.</p>
+    <p class="intro rev es">No tutoriales. No demos. Cada proyecto aquí fue construido para resolver un problema real de negocio.</p>
+
+    <div class="proj-g">
+
+      <!-- PraditecManager -->
+      <div class="pc wide rev">
+        <div class="badge b-priv">🔒 <span class="en">Private — Client Project</span><span class="es">Privado — Proyecto de cliente</span></div>
+        <h3>PraditecManager</h3>
+        <p class="pdesc en">Desktop management system for a government-contracted managed print services company. Every month technicians visit 350–450 printers to read counters manually — PraditecManager eliminates that bottleneck. It loads scanned PDFs, extracts meter readings via Azure AI Document Intelligence (OCR), calculates billing per contract type (fixed, per-use, unlimited), generates billing PDFs per equipment, and uploads everything to Google Drive organized by client and month.</p>
+        <p class="pdesc es">Sistema de escritorio para empresa de servicios administrados de impresión con contrato gubernamental (IEEPO). Cada mes técnicos visitan 350–450 impresoras para leer contadores manualmente. PraditecManager elimina ese cuello de botella: carga PDFs escaneados, extrae contadores con Azure AI OCR, calcula cobros por tipo de contrato, genera PDFs de cobro y los sube a Google Drive organizados por cliente y mes.</p>
+        <div class="nums">
+          <div><div class="nn">450</div><div class="nl en">printers / month</div><div class="nl es">impresoras / mes</div></div>
+          <div><div class="nn">3</div><div class="nl en">contract types</div><div class="nl es">tipos de contrato</div></div>
+          <div><div class="nn">100%</div><div class="nl en">billing automated</div><div class="nl es">cobro automatizado</div></div>
+        </div>
+        <div class="tags">
+          <span class="tag">C# .NET 8</span><span class="tag">ASP.NET Core</span><span class="tag">WPF + MVVM</span>
+          <span class="tag">Entity Framework Core</span><span class="tag">Azure AI OCR</span>
+          <span class="tag">SQL Server</span><span class="tag">Google Drive API</span><span class="tag">PDFsharp</span>
+        </div>
+      </div>
+
+      <!-- 123 Sourcing -->
+      <div class="pc rev">
+        <div class="badge b-priv">🔒 <span class="en">Internal · 123 Sourcing</span><span class="es">Interno · 123 Sourcing</span></div>
+        <h3 class="en">Logistics Management Platform</h3>
+        <h3 class="es">Plataforma de Gestión Logística</h3>
+        <p class="pdesc en">Internal platform for a 4PL logistics company: shipment tracking, inventory management, and automated billing. Built real-time dashboards that enabled data-driven decision-making across operations. Reduced workflow processing time by 50% through system design and process optimization.</p>
+        <p class="pdesc es">Plataforma interna para empresa de logística 4PL: rastreo de envíos, gestión de inventario y facturación automatizada. Dashboards en tiempo real para toma de decisiones. Redujo el tiempo de procesamiento en 50% a través del diseño del sistema.</p>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">Flask</span><span class="tag">PostgreSQL</span>
+          <span class="tag">Redis</span><span class="tag">AWS S3</span><span class="tag">AWS Lambda</span>
+          <span class="tag">JavaScript</span><span class="tag">TailwindCSS</span>
+        </div>
+      </div>
+
+      <!-- Notas de Remisión -->
+      <div class="pc rev">
+        <div class="badge b-cli"><span class="en">Freelance Client</span><span class="es">Cliente Freelance</span></div>
+        <h3 class="en">Sales & Invoice System</h3>
+        <h3 class="es">Sistema de Ventas y Remisiones</h3>
+        <p class="pdesc en">Desktop application for a local business to manage clients, sales, remission notes, accounts receivable, and payment tracking. Full CRUD system with automated invoice generation and credit management.</p>
+        <p class="pdesc es">Aplicación de escritorio para un negocio local: clientes, ventas, notas de remisión, cuentas por cobrar y pagos. CRUD completo con generación automática de remisiones y gestión de crédito.</p>
+        <div class="tags">
+          <span class="tag">Java</span><span class="tag">Swing</span><span class="tag">MySQL</span>
+        </div>
+        <a href="https://github.com/FabianAngelesCS/notasRemsionSanAntonio" class="plink" target="_blank"><span class="en">View on GitHub →</span><span class="es">Ver en GitHub →</span></a>
+      </div>
+
+      <!-- FideloBot -->
+      <div class="pc rev">
+        <div class="badge b-wip"><span class="en">MVP · Paused</span><span class="es">MVP · Pausado</span></div>
+        <h3>FideloBot</h3>
+        <p class="pdesc en">SaaS loyalty platform: web dashboard for businesses + Telegram bot for end customers. Automated points system, multi-business support, real-time notifications. Built as MVP during Dev Accelerator Program.</p>
+        <p class="pdesc es">Plataforma SaaS de fidelización: dashboard web para negocios + bot de Telegram para clientes finales. Sistema de puntos automatizado, soporte multi-negocio, notificaciones en tiempo real. MVP desarrollado en el Dev Accelerator Program.</p>
+        <div class="tags">
+          <span class="tag">Django</span><span class="tag">DRF</span>
+          <span class="tag">PostgreSQL</span><span class="tag">python-telegram-bot</span>
+        </div>
+        <a href="https://github.com/cterreros/Fidelo-bot-backend" class="plink" target="_blank"><span class="en">View on GitHub →</span><span class="es">Ver en GitHub →</span></a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="sec">
+    <p class="lbl rev"><span class="en">Technical Stack</span><span class="es">Stack Técnico</span></p>
+    <h2 class="rev"><span class="en">The problem defines the <span class="ac">tool.</span></span><span class="es">El problema define la <span class="ac">herramienta.</span></span></h2>
+    <div class="sk-g rev">
+      <div class="sk">
+        <div class="sk-t">Languages</div>
+        <div class="chips">
+          <span class="chip">Python</span><span class="chip">C#</span><span class="chip">Java</span>
+          <span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">HTML / CSS</span>
+        </div>
+      </div>
+      <div class="sk">
+        <div class="sk-t">Backend</div>
+        <div class="chips">
+          <span class="chip">Flask</span><span class="chip">Django</span>
+          <span class="chip">ASP.NET Core</span><span class="chip">REST APIs</span>
+          <span class="chip">SQLAlchemy</span><span class="chip">EF Core</span>
+        </div>
+      </div>
+      <div class="sk">
+        <div class="sk-t">Desktop</div>
+        <div class="chips">
+          <span class="chip">WPF .NET 8</span><span class="chip">MVVM</span><span class="chip">Java Swing</span>
+        </div>
+      </div>
+      <div class="sk">
+        <div class="sk-t">Data</div>
+        <div class="chips">
+          <span class="chip">PostgreSQL</span><span class="chip">SQL Server</span>
+          <span class="chip">MySQL</span><span class="chip">Redis</span>
+        </div>
+      </div>
+      <div class="sk">
+        <div class="sk-t">Cloud & AI</div>
+        <div class="chips">
+          <span class="chip">AWS S3</span><span class="chip">AWS Lambda</span>
+          <span class="chip">Azure AI OCR</span><span class="chip">Google Drive API</span>
+        </div>
+      </div>
+      <div class="sk">
+        <div class="sk-t"><span class="en">Practices</span><span class="es">Prácticas</span></div>
+        <div class="chips">
+          <span class="chip">Clean Code</span><span class="chip">Design Patterns</span>
+          <span class="chip">OOP</span><span class="chip">Agile / Scrum</span><span class="chip">Git</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec">
+    <p class="lbl rev"><span class="en">Get in touch</span><span class="es">Contacto</span></p>
+    <h2 class="rev"><span class="en">Let's build something <span class="ac">real.</span></span><span class="es">Construyamos algo <span class="ac">real.</span></span></h2>
+    <div class="ct-g">
+      <div class="rev">
+        <p class="ct-txt en">I'm open to remote full-time roles and freelance projects. If you have a business problem that needs software built right — not a template — let's talk.</p>
+        <p class="ct-txt es">Estoy disponible para roles remotos y proyectos freelance. Si tienes un problema de negocio que necesita software bien construido — no una plantilla — hablemos.</p>
+        <p class="ct-txt en">I respond within 24 hours.</p>
+        <p class="ct-txt es">Respondo en menos de 24 horas.</p>
+        <a href="mailto:cruzfabian292@gmail.com" class="btn-p" style="margin-top:1.25rem;display:inline-flex">
+          <span class="en">Send an email →</span><span class="es">Enviar email →</span>
+        </a>
+      </div>
+      <div class="ct-links rev">
+        <a href="mailto:cruzfabian292@gmail.com" class="clink">
+          <div class="cicon">@</div>
+          <div class="cbody"><strong>Email</strong><span>cruzfabian292@gmail.com</span></div>
+        </a>
+        <a href="https://linkedin.com/in/fabianangelescs" target="_blank" class="clink">
+          <div class="cicon">in</div>
+          <div class="cbody"><strong>LinkedIn</strong><span>/fabianangelescs</span></div>
+        </a>
+        <a href="https://github.com/FabianAngelesCS" target="_blank" class="clink">
+          <div class="cicon">{}</div>
+          <div class="cbody"><strong>GitHub</strong><span>FabianAngelesCS</span></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Fabián Cruz Silva · <a href="https://github.com/FabianAngelesCS">FabianAngelesCS</a> · Oaxaca, México</p>
+  <a href="#" class="back">↑ <span class="en">back to top</span><span class="es">volver arriba</span></a>
+</footer>
+
+<script>
+  const html = document.documentElement;
+  const btn  = document.getElementById('thm-btn');
+  let dark   = localStorage.getItem('theme') === 'dark';
+
+  function applyTheme() {
+    html.setAttribute('data-theme', dark ? 'dark' : 'light');
+    btn.textContent = dark ? '◑' : '☀';
+  }
+  function toggleTheme() { dark = !dark; localStorage.setItem('theme', dark ? 'dark' : 'light'); applyTheme(); }
+  applyTheme();
+
+  function setLang(l) {
+    document.body.classList.toggle('lang-es', l === 'es');
+    document.getElementById('btn-en').classList.toggle('on', l === 'en');
+    document.getElementById('btn-es').classList.toggle('on', l === 'es');
+    localStorage.setItem('lang', l);
+  }
+  if (localStorage.getItem('lang') === 'es') setLang('es');
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('in'), i * 65);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.rev').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
