@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="es" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Fabián Cruz Silva — Full Stack Developer. I turn business problems into working software. Python · C# · Java. Remote & Freelance.">
-<title>Fabián Cruz Silva — Full Stack Developer</title>
+<meta name="description" content="Fabián Ángeles Cruz Silva — Tech Lead · Python y .NET. Convierto problemas de negocio en software que funciona. Oaxaca, México · Remoto y freelance.">
+<title>Fabián Ángeles Cruz Silva — Tech Lead</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,700&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -337,6 +337,7 @@ footer a { color: var(--terra2); text-decoration: none; }
 /* ── RESPONSIVE ── */
 @media (max-width: 768px) {
   .nav-links { display: none; }
+  h1 { font-size: clamp(2.5rem, 12.5vw, 8rem); }
   .about-g, .ct-g { grid-template-columns: 1fr; gap: 2rem; }
   .proj-g { grid-template-columns: 1fr; }
   .pc.wide { grid-column: span 1; }
@@ -344,7 +345,7 @@ footer a { color: var(--terra2); text-decoration: none; }
 }
 </style>
 </head>
-<body>
+<body class="lang-es">
 
 <nav>
   <div class="nav-in">
@@ -357,8 +358,8 @@ footer a { color: var(--terra2); text-decoration: none; }
     </ul>
     <div class="nav-ctrl">
       <div class="pill">
-        <button class="on" id="btn-en" onclick="setLang('en')">EN</button>
-        <button id="btn-es" onclick="setLang('es')">ES</button>
+        <button class="on" id="btn-es" onclick="setLang('es')">ES</button>
+        <button id="btn-en" onclick="setLang('en')">EN</button>
       </div>
       <button class="thm" id="thm-btn" onclick="toggleTheme()" aria-label="Toggle theme">☀</button>
     </div>
@@ -368,17 +369,17 @@ footer a { color: var(--terra2); text-decoration: none; }
 <!-- HERO -->
 <section class="hero">
   <div class="hero-in">
-    <p class="eyebrow en">Full Stack Developer · Oaxaca, México · Remote & Freelance</p>
-    <p class="eyebrow es">Desarrollador Full Stack · Oaxaca, México · Remoto & Freelance</p>
+    <p class="eyebrow en">Tech Lead · Python & .NET · Oaxaca, México</p>
+    <p class="eyebrow es">Tech Lead · Python y .NET · Oaxaca, México</p>
 
-    <h1 class="en">I<br>BUILD<span class="ac">.</span></h1>
-    <h1 class="es">YO<br>CONSTRUYO<span class="ac">.</span></h1>
+    <h1 class="en">I LEAD<span class="ac">.</span><br>I BUILD<span class="ac">.</span></h1>
+    <h1 class="es">LIDERO<span class="ac">.</span><br>CONSTRUYO<span class="ac">.</span></h1>
 
-    <p class="tagline en">From idea to product, end-to-end.</p>
-    <p class="tagline es">De la idea al producto, end-to-end.</p>
+    <p class="tagline en">I turn business problems into working software.</p>
+    <p class="tagline es">Convierto problemas de negocio en software que funciona.</p>
 
-    <p class="hero-desc en">Full Stack Developer with a background in economics. I design, build, and ship software for real clients — Python, C#, or Java — whatever the problem needs.</p>
-    <p class="hero-desc es">Desarrollador Full Stack con formación en economía. Diseño, construyo y entrego software para clientes reales — en Python, C# o Java, según lo que el problema necesite.</p>
+    <p class="hero-desc en">Tech Lead at Dynofleet with a background in economics. I lead a development team, define engineering standards, and build end-to-end software for freelance clients — in Python or .NET, whatever the problem needs.</p>
+    <p class="hero-desc es">Tech Lead en Dynofleet, con formación en economía. Lidero un equipo de desarrollo, defino estándares de ingeniería y construyo software de punta a punta para clientes freelance, en Python o .NET, según lo que el problema necesite.</p>
 
     <div class="actions">
       <a href="#projects" class="btn-p"><span class="en">See my work →</span><span class="es">Ver mi trabajo →</span></a>
@@ -386,10 +387,10 @@ footer a { color: var(--terra2); text-decoration: none; }
     </div>
 
     <div class="stats">
-      <div><div class="sn">2+</div><div class="sl en">Years in production</div><div class="sl es">Años en producción</div></div>
-      <div><div class="sn">450</div><div class="sl en">Printers automated / mo</div><div class="sl es">Impresoras automatizadas / mes</div></div>
-      <div><div class="sn">50%</div><div class="sl en">Workflow time reduced</div><div class="sl es">Tiempo de flujo reducido</div></div>
-      <div><div class="sn">3</div><div class="sl en">Languages shipped</div><div class="sl es">Lenguajes en producción</div></div>
+      <div><div class="sn">3</div><div class="sl en">Years shipping to production</div><div class="sl es">Años en producción</div></div>
+      <div><div class="sn">5–6</div><div class="sl en">Developers led</div><div class="sl es">Devs que lidero</div></div>
+      <div><div class="sn">3</div><div class="sl en">Products under shared standards</div><div class="sl es">Productos con estándares compartidos</div></div>
+      <div><div class="sn">350–450</div><div class="sl en">Printers billed / mo (freelance)</div><div class="sl es">Impresoras facturadas / mes (freelance)</div></div>
     </div>
   </div>
 </section>
@@ -403,33 +404,34 @@ footer a { color: var(--terra2); text-decoration: none; }
     <h2 class="rev"><span class="en">The problem comes <span class="ac">first.</span></span><span class="es">El problema <span class="ac">primero.</span></span></h2>
     <div class="about-g">
       <div class="about-txt rev">
-        <p class="en">My path into software started with economics at UNAM — and that background changed how I think. I learned to ask <strong>why</strong> a system needs to exist before thinking about <strong>how</strong> to build it. That perspective makes me a different kind of developer.</p>
-        <p class="es">Mi camino al software empezó con economía en la UNAM — y esa formación cambió mi forma de pensar. Aprendí a preguntar <strong>por qué</strong> debe existir un sistema antes de pensar en <strong>cómo</strong> construirlo.</p>
+        <p class="en">My path wasn't the typical one: I studied economics at UNAM, worked in technical support, and trained as a developer while working. Economics left me a habit — asking <strong>why</strong> a system needs to exist before thinking about <strong>how</strong> to build it.</p>
+        <p class="es">Mi camino no fue el típico: estudié economía en la UNAM, trabajé en soporte técnico y me formé como desarrollador mientras trabajaba. La economía me dejó una costumbre: preguntar <strong>por qué</strong> debe existir un sistema antes de pensar en <strong>cómo</strong> construirlo.</p>
 
-        <p class="en">Today I work at <strong>123 Sourcing</strong>, a 4PL logistics company, where I've built internal systems that reduced workflow time by 50%. I'm currently being evaluated for the tech lead role, coordinating a small dev team on upcoming projects.</p>
-        <p class="es">Hoy trabajo en <strong>123 Sourcing</strong>, empresa de logística 4PL, donde construí sistemas internos que redujeron el tiempo de flujo en 50%. Estoy siendo evaluado para el rol de líder técnico, coordinando un equipo pequeño.</p>
+        <p class="en">Today I'm <strong>Tech Lead at Dynofleet</strong> (formerly 123 Sourcing), a 4PL logistics company. I lead 5–6 developers within a 13-person engineering team and define the standards shared by our three products. Before that role, I proposed the role-based team structure the department still works with.</p>
+        <p class="es">Hoy soy <strong>Tech Lead en Dynofleet</strong> (antes 123 Sourcing), empresa de logística 4PL. Coordino a 5–6 desarrolladores dentro de un equipo de ingeniería de 13 personas y defino los estándares que comparten nuestros tres productos. Antes de ese rol propuse la estructura por roles con la que hoy trabaja el área.</p>
 
-        <p class="en">On the side, I build for <strong>freelance clients</strong>. Two different industries, two different stacks. I own projects from whiteboard to deployment — the problem defines the tool.</p>
-        <p class="es">Por otro lado, construyo para <strong>clientes freelance</strong>. Dos industrias distintas, dos stacks distintos. Soy dueño del proyecto desde el concepto hasta el despliegue — el problema define la herramienta.</p>
+        <p class="en">On the side, I build for <strong>freelance clients</strong>: two industries, two stacks, from idea to delivery and maintenance. The problem defines the tool.</p>
+        <p class="es">Por fuera, construyo para <strong>clientes freelance</strong>: dos industrias, dos stacks distintos, desde la idea hasta la entrega y el mantenimiento. El problema define la herramienta.</p>
       </div>
       <div class="rev">
         <div class="card">
           <div class="card-t"><span class="en">Career path</span><span class="es">Trayectoria</span></div>
           <div class="tl">
-            <div class="tl-row"><div class="tl-yr">2025</div><div class="tl-txt"><strong>Dev Accelerator Program</strong> — AI Native + Full Stack</div></div>
-            <div class="tl-row"><div class="tl-yr">2023</div><div class="tl-txt en"><strong>Full Stack Developer</strong> @ 123 Sourcing · growing into tech lead</div><div class="tl-txt es"><strong>Full Stack Developer</strong> en 123 Sourcing · creciendo a líder técnico</div></div>
-            <div class="tl-row"><div class="tl-yr">2022</div><div class="tl-txt en"><strong>Technical Support</strong> @ OFISA SHARP + Oracle ONE</div><div class="tl-txt es"><strong>Soporte Técnico</strong> en OFISA SHARP + Oracle ONE</div></div>
+            <div class="tl-row"><div class="tl-yr">2026</div><div class="tl-txt en"><strong>Tech Lead</strong> @ Dynofleet · internal promotion</div><div class="tl-txt es"><strong>Tech Lead</strong> en Dynofleet · promoción interna</div></div>
+            <div class="tl-row"><div class="tl-yr">2025</div><div class="tl-txt en"><strong>Dev Accelerator Program</strong> — AI Native + Full Stack · 1 year, completed</div><div class="tl-txt es"><strong>Dev Accelerator Program</strong> — AI Native + Full Stack · 1 año, completado</div></div>
+            <div class="tl-row"><div class="tl-yr">2024</div><div class="tl-txt en"><strong>Freelance Developer</strong> · Java and .NET clients</div><div class="tl-txt es"><strong>Desarrollador Freelance</strong> · clientes en Java y .NET</div></div>
+            <div class="tl-row"><div class="tl-yr">2023</div><div class="tl-txt en"><strong>Full Stack Developer</strong> @ 123 Sourcing (now Dynofleet)</div><div class="tl-txt es"><strong>Full Stack Developer</strong> en 123 Sourcing (hoy Dynofleet)</div></div>
+            <div class="tl-row"><div class="tl-yr">2022</div><div class="tl-txt en"><strong>Technical Support</strong> @ OFISA SHARP · Oracle ONE in parallel</div><div class="tl-txt es"><strong>Soporte Técnico</strong> en OFISA SHARP · Oracle ONE en paralelo</div></div>
             <div class="tl-row"><div class="tl-yr">2016</div><div class="tl-txt en"><strong>Economics</strong> at UNAM — where business thinking began</div><div class="tl-txt es"><strong>Economía</strong> en la UNAM — donde empezó el pensamiento de negocio</div></div>
           </div>
         </div>
         <div class="card">
           <div class="card-t"><span class="en">Open to</span><span class="es">Disponible para</span></div>
           <div class="chips">
-            <span class="chip">Remote full-time</span>
-            <span class="chip">Contract</span>
+            <span class="chip"><span class="en">Remote Tech Lead</span><span class="es">Tech Lead remoto</span></span>
             <span class="chip">Freelance</span>
-            <span class="chip">Backend</span>
-            <span class="chip">Full Stack</span>
+            <span class="chip"><span class="en">Contract</span><span class="es">Por contrato</span></span>
+            <span class="chip">Backend Python / .NET</span>
           </div>
         </div>
       </div>
@@ -451,14 +453,14 @@ footer a { color: var(--terra2); text-decoration: none; }
 
       <!-- PraditecManager -->
       <div class="pc wide rev">
-        <div class="badge b-priv">🔒 <span class="en">Private — Client Project</span><span class="es">Privado — Proyecto de cliente</span></div>
+        <div class="badge b-priv">🔒 <span class="en">Private — Freelance client · Delivered 2026</span><span class="es">Privado — Cliente freelance · Entregado en 2026</span></div>
         <h3>PraditecManager</h3>
-        <p class="pdesc en">Desktop management system for a government-contracted managed print services company. Every month technicians visit 350–450 printers to read counters manually — PraditecManager eliminates that bottleneck. It loads scanned PDFs, extracts meter readings via Azure AI Document Intelligence (OCR), calculates billing per contract type (fixed, per-use, unlimited), generates billing PDFs per equipment, and uploads everything to Google Drive organized by client and month.</p>
-        <p class="pdesc es">Sistema de escritorio para empresa de servicios administrados de impresión con contrato gubernamental (IEEPO). Cada mes técnicos visitan 350–450 impresoras para leer contadores manualmente. PraditecManager elimina ese cuello de botella: carga PDFs escaneados, extrae contadores con Azure AI OCR, calcula cobros por tipo de contrato, genera PDFs de cobro y los sube a Google Drive organizados por cliente y mes.</p>
+        <p class="pdesc en">Desktop system for a government-contracted managed print services company. It automates monthly counter readings and billing for 350–450 printers: it loads scanned PDFs, extracts meter readings with Azure AI Document Intelligence (OCR), calculates billing per contract type (fixed, per-use, unlimited), generates a billing PDF per device, and uploads everything to Google Drive organized by client and month. Delivered in 4 months; I maintain it today.</p>
+        <p class="pdesc es">Sistema de escritorio para una empresa de servicios de impresión administrados con contrato gubernamental. Automatiza la lectura de contadores y la facturación mensual de 350–450 impresoras: carga PDFs escaneados, extrae lecturas con Azure AI Document Intelligence (OCR), calcula el cobro por tipo de contrato (fijo, por uso e ilimitado), genera un PDF por equipo y sube todo a Google Drive, organizado por cliente y mes. Entregado en 4 meses; hoy le doy mantenimiento.</p>
         <div class="nums">
-          <div><div class="nn">450</div><div class="nl en">printers / month</div><div class="nl es">impresoras / mes</div></div>
+          <div><div class="nn">350–450</div><div class="nl en">printers / month</div><div class="nl es">impresoras / mes</div></div>
           <div><div class="nn">3</div><div class="nl en">contract types</div><div class="nl es">tipos de contrato</div></div>
-          <div><div class="nn">100%</div><div class="nl en">billing automated</div><div class="nl es">cobro automatizado</div></div>
+          <div><div class="nn">4</div><div class="nl en">months to delivery</div><div class="nl es">meses a la entrega</div></div>
         </div>
         <div class="tags">
           <span class="tag">C# .NET 8</span><span class="tag">ASP.NET Core</span><span class="tag">WPF + MVVM</span>
@@ -467,17 +469,30 @@ footer a { color: var(--terra2); text-decoration: none; }
         </div>
       </div>
 
-      <!-- 123 Sourcing -->
+      <!-- Dynofleet: engineering standards -->
       <div class="pc rev">
-        <div class="badge b-priv">🔒 <span class="en">Internal · 123 Sourcing</span><span class="es">Interno · 123 Sourcing</span></div>
+        <div class="badge b-priv">🔒 <span class="en">Internal · Dynofleet · Tech Lead</span><span class="es">Interno · Dynofleet · Tech Lead</span></div>
+        <h3 class="en">Engineering Standards Across 3 Products</h3>
+        <h3 class="es">Estándares de ingeniería para 3 productos</h3>
+        <p class="pdesc en">I defined backend and frontend standards shared by Dynofleet, Intransit, and Efivio, and turned the error and response handling standard into reusable modules the team imports instead of remembering. I also led the reports migration, catching risks such as unauthenticated routes and files shared across organizations.</p>
+        <p class="pdesc es">Definí estándares de backend y frontend compartidos por Dynofleet, Intransit y Efivio, y convertí el estándar de manejo de errores y respuestas en módulos reutilizables que el equipo importa en lugar de recordar. También lideré la migración de reportes, detectando riesgos como rutas sin autenticación y archivos compartidos entre organizaciones.</p>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">Flask</span><span class="tag">SQLAlchemy</span>
+          <span class="tag">PostgreSQL</span><span class="tag">Code Review</span><span class="tag">Jira</span>
+        </div>
+      </div>
+
+      <!-- Dynofleet: logistics platform -->
+      <div class="pc rev">
+        <div class="badge b-priv">🔒 <span class="en">Internal · Dynofleet · Full Stack</span><span class="es">Interno · Dynofleet · Full Stack</span></div>
         <h3 class="en">Logistics Management Platform</h3>
-        <h3 class="es">Plataforma de Gestión Logística</h3>
-        <p class="pdesc en">Internal platform for a 4PL logistics company: shipment tracking, inventory management, and automated billing. Built real-time dashboards that enabled data-driven decision-making across operations. Reduced workflow processing time by 50% through system design and process optimization.</p>
-        <p class="pdesc es">Plataforma interna para empresa de logística 4PL: rastreo de envíos, gestión de inventario y facturación automatizada. Dashboards en tiempo real para toma de decisiones. Redujo el tiempo de procesamiento en 50% a través del diseño del sistema.</p>
+        <h3 class="es">Plataforma de gestión logística</h3>
+        <p class="pdesc en">Internal systems for a 4PL logistics company: shipment tracking, inventory, and billing, plus real-time dashboards for operational decisions. Along the way I proposed the role-based team structure (dev leads, developers, architecture, product owner) the company adopted and still uses.</p>
+        <p class="pdesc es">Sistemas internos para una empresa de logística 4PL: seguimiento de envíos, inventario y facturación, además de dashboards en tiempo real para decisiones operativas. En ese periodo propuse la estructura de trabajo por roles (líderes de desarrollo, devs, arquitectura y product owner) que la empresa adoptó y sigue usando.</p>
         <div class="tags">
           <span class="tag">Python</span><span class="tag">Flask</span><span class="tag">PostgreSQL</span>
           <span class="tag">Redis</span><span class="tag">AWS S3</span><span class="tag">AWS Lambda</span>
-          <span class="tag">JavaScript</span><span class="tag">TailwindCSS</span>
+          <span class="tag">JavaScript</span><span class="tag">DataTables</span>
         </div>
       </div>
 
@@ -496,10 +511,10 @@ footer a { color: var(--terra2); text-decoration: none; }
 
       <!-- FideloBot -->
       <div class="pc rev">
-        <div class="badge b-wip"><span class="en">MVP · Paused</span><span class="es">MVP · Pausado</span></div>
+        <div class="badge b-wip"><span class="en">MVP · Not launched</span><span class="es">MVP · No lanzado</span></div>
         <h3>FideloBot</h3>
-        <p class="pdesc en">SaaS loyalty platform: web dashboard for businesses + Telegram bot for end customers. Automated points system, multi-business support, real-time notifications. Built as MVP during Dev Accelerator Program.</p>
-        <p class="pdesc es">Plataforma SaaS de fidelización: dashboard web para negocios + bot de Telegram para clientes finales. Sistema de puntos automatizado, soporte multi-negocio, notificaciones en tiempo real. MVP desarrollado en el Dev Accelerator Program.</p>
+        <p class="pdesc en">SaaS loyalty platform: web dashboard for businesses + Telegram bot for end customers, with an automated points system and multi-business support. I built the full backend as my Dev Accelerator Program final project; planning was done together with Carolina Terreros.</p>
+        <p class="pdesc es">Plataforma SaaS de fidelización: panel web para negocios y bot de Telegram para clientes finales, con sistema de puntos automático y soporte para varios negocios. Construí el backend completo como proyecto final del Dev Accelerator Program; la planeación la hice junto con Carolina Terreros.</p>
         <div class="tags">
           <span class="tag">Django</span><span class="tag">DRF</span>
           <span class="tag">PostgreSQL</span><span class="tag">python-telegram-bot</span>
@@ -520,10 +535,19 @@ footer a { color: var(--terra2); text-decoration: none; }
     <h2 class="rev"><span class="en">The problem defines the <span class="ac">tool.</span></span><span class="es">El problema define la <span class="ac">herramienta.</span></span></h2>
     <div class="sk-g rev">
       <div class="sk">
-        <div class="sk-t">Languages</div>
+        <div class="sk-t"><span class="en">Leadership</span><span class="es">Liderazgo</span></div>
+        <div class="chips">
+          <span class="chip"><span class="en">Tech leadership</span><span class="es">Liderazgo técnico</span></span>
+          <span class="chip"><span class="en">Code review</span><span class="es">Revisión de código</span></span>
+          <span class="chip"><span class="en">Engineering standards</span><span class="es">Estándares de ingeniería</span></span>
+          <span class="chip">Jira</span><span class="chip">Agile / Scrum</span>
+        </div>
+      </div>
+      <div class="sk">
+        <div class="sk-t"><span class="en">Languages</span><span class="es">Lenguajes</span></div>
         <div class="chips">
           <span class="chip">Python</span><span class="chip">C#</span><span class="chip">Java</span>
-          <span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">HTML / CSS</span>
+          <span class="chip">JavaScript</span><span class="chip">SQL</span><span class="chip">HTML / CSS</span>
         </div>
       </div>
       <div class="sk">
@@ -535,23 +559,24 @@ footer a { color: var(--terra2); text-decoration: none; }
         </div>
       </div>
       <div class="sk">
-        <div class="sk-t">Desktop</div>
+        <div class="sk-t"><span class="en">Desktop</span><span class="es">Escritorio</span></div>
         <div class="chips">
           <span class="chip">WPF .NET 8</span><span class="chip">MVVM</span><span class="chip">Java Swing</span>
         </div>
       </div>
       <div class="sk">
-        <div class="sk-t">Data</div>
+        <div class="sk-t"><span class="en">Data</span><span class="es">Datos</span></div>
         <div class="chips">
           <span class="chip">PostgreSQL</span><span class="chip">SQL Server</span>
           <span class="chip">MySQL</span><span class="chip">Redis</span>
         </div>
       </div>
       <div class="sk">
-        <div class="sk-t">Cloud & AI</div>
+        <div class="sk-t"><span class="en">Cloud & AI</span><span class="es">Cloud e IA</span></div>
         <div class="chips">
           <span class="chip">AWS S3</span><span class="chip">AWS Lambda</span>
           <span class="chip">Azure AI OCR</span><span class="chip">Google Drive API</span>
+          <span class="chip">Claude Code</span><span class="chip">GitHub Copilot</span>
         </div>
       </div>
       <div class="sk">
@@ -574,8 +599,8 @@ footer a { color: var(--terra2); text-decoration: none; }
     <h2 class="rev"><span class="en">Let's build something <span class="ac">real.</span></span><span class="es">Construyamos algo <span class="ac">real.</span></span></h2>
     <div class="ct-g">
       <div class="rev">
-        <p class="ct-txt en">I'm open to remote full-time roles and freelance projects. If you have a business problem that needs software built right — not a template — let's talk.</p>
-        <p class="ct-txt es">Estoy disponible para roles remotos y proyectos freelance. Si tienes un problema de negocio que necesita software bien construido — no una plantilla — hablemos.</p>
+        <p class="ct-txt en">I'm open to remote tech leadership roles and freelance projects. If you have a business problem that needs software built right — not a template — let's talk.</p>
+        <p class="ct-txt es">Estoy abierto a roles remotos de liderazgo técnico y a proyectos freelance. Si tienes un problema de negocio que necesita software bien construido, no una plantilla, hablemos.</p>
         <p class="ct-txt en">I respond within 24 hours.</p>
         <p class="ct-txt es">Respondo en menos de 24 horas.</p>
         <a href="mailto:cruzfabian292@gmail.com" class="btn-p" style="margin-top:1.25rem;display:inline-flex">
@@ -601,29 +626,37 @@ footer a { color: var(--terra2); text-decoration: none; }
 </section>
 
 <footer>
-  <p>Fabián Cruz Silva · <a href="https://github.com/FabianAngelesCS">FabianAngelesCS</a> · Oaxaca, México</p>
+  <p>Fabián Ángeles Cruz Silva · <a href="https://github.com/FabianAngelesCS">FabianAngelesCS</a> · Oaxaca, México</p>
   <a href="#" class="back">↑ <span class="en">back to top</span><span class="es">volver arriba</span></a>
 </footer>
 
 <script>
+  // localStorage can be unavailable (private mode, blocked storage); never let it break the page.
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+  };
+
   const html = document.documentElement;
   const btn  = document.getElementById('thm-btn');
-  let dark   = localStorage.getItem('theme') === 'dark';
+  let dark   = store.get('theme') === 'dark';
 
   function applyTheme() {
     html.setAttribute('data-theme', dark ? 'dark' : 'light');
     btn.textContent = dark ? '◑' : '☀';
   }
-  function toggleTheme() { dark = !dark; localStorage.setItem('theme', dark ? 'dark' : 'light'); applyTheme(); }
+  function toggleTheme() { dark = !dark; store.set('theme', dark ? 'dark' : 'light'); applyTheme(); }
   applyTheme();
 
   function setLang(l) {
     document.body.classList.toggle('lang-es', l === 'es');
+    document.documentElement.lang = l;
     document.getElementById('btn-en').classList.toggle('on', l === 'en');
     document.getElementById('btn-es').classList.toggle('on', l === 'es');
-    localStorage.setItem('lang', l);
+    store.set('lang', l);
   }
-  if (localStorage.getItem('lang') === 'es') setLang('es');
+  // Spanish is the default; English only when the visitor chose it.
+  if (store.get('lang') === 'en') setLang('en');
 
   const obs = new IntersectionObserver((entries) => {
     entries.forEach((e, i) => {
