@@ -1,672 +1,569 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="light">
+<html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Fabián Ángeles Cruz Silva — Tech Lead · Python y .NET. Convierto problemas de negocio en software que funciona. Oaxaca, México · Remoto y freelance.">
-<title>Fabián Ángeles Cruz Silva — Tech Lead</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fabián Ángeles Cruz Silva, Tech Lead</title>
+<meta name="description" content="Tech Lead en Dynofleet. Lidero equipos que desarrollan con IA sin soltar la calidad. Python y .NET. Remoto desde Oaxaca, México.">
+<meta name="theme-color" content="#170A18">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fabianangelescs.github.io/">
+<meta property="og:title" content="Fabián Ángeles Cruz Silva, Tech Lead">
+<meta property="og:description" content="Lidero equipos que desarrollan con IA sin soltar la calidad.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,700&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
 <style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
 :root {
-  --terra:    #B5460F;
-  --terra2:   #D4622A;
-  --sand:     #F5EAD0;
-  --sand2:    #EDD9B0;
-  --cream:    #FAF6EF;
-  --cream2:   #F2E8D8;
-  --cream3:   #E8D8C0;
-  --surface:  #FFFDF8;
-  --bark:     #2C1A0E;
-  --bark2:    #5C3D28;
-  --bark3:    #9A7558;
-  --border:   #DDD0BC;
-  --serif:    'Fraunces', Georgia, serif;
-  --sans:     'Plus Jakarta Sans', system-ui, sans-serif;
-  --mono:     'IBM Plex Mono', monospace;
-  --max:      1060px;
-  --pad:      clamp(1.25rem, 5vw, 3.5rem);
-  --r:        10px;
+  color-scheme: dark;
+  --ground: #170A18;
+  --text: #F8EEF1;
+  --muted: #D9C3D3;
+  --gold: #FFC65C;
+  --pink: #FF9DB1;
+  --coral: #FF8A66;
+  --sky: #A9BBFF;
+  --wine: #5C0B27;
+  --indigo: #20265F;
+  --serif: 'Young Serif', Georgia, serif;
+  --sans: 'Hanken Grotesk', Arial, sans-serif;
+  --gap: clamp(64px, 9vw, 136px);
+  --edge: max(24px, calc((100vw - 1240px) / 2));
 }
-[data-theme="dark"] {
-  --terra:    #E8903A;
-  --terra2:   #F0A855;
-  --sand:     #2A1C0E;
-  --sand2:    #382512;
-  --cream:    #110A04;
-  --cream2:   #1C1008;
-  --cream3:   #2A180A;
-  --surface:  #180E06;
-  --bark:     #F5ECD5;
-  --bark2:    #D4B896;
-  --bark3:    #9A7558;
-  --border:   #3D2510;
-}
-
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
 html { scroll-behavior: smooth; }
-body {
-  font-family: var(--sans);
-  background: var(--cream);
-  color: var(--bark);
-  line-height: 1.65;
-  overflow-x: hidden;
-  transition: background .3s, color .3s;
-}
+body { font: 17px/1.6 var(--sans); color: var(--text); background: var(--ground); overflow-x: clip; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; text-wrap: balance; }
+h1 { font-size: clamp(34px, 3.4vw, 46px); line-height: 1.1; }
+h2 { font-size: clamp(32px, 4vw, 54px); line-height: 1.08; }
+h3 { font-size: 26px; line-height: 1.2; }
+p { text-wrap: pretty; }
+ul, ol { list-style: none; }
+canvas { display: block; width: 100%; }
+a { color: inherit; text-underline-offset: 5px; }
+a:hover { color: var(--gold); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
 
-/* ── LANG ── */
-.es { display: none !important; }
-body.lang-es .en { display: none !important; }
-body.lang-es .es { display: revert !important; }
-body.lang-es span.es { display: inline !important; }
-body.lang-es p.es, body.lang-es div.es,
-body.lang-es h1.es, body.lang-es h2.es,
-body.lang-es h3.es, body.lang-es li.es { display: block !important; }
+.wrap { max-width: 1288px; margin-inline: auto; padding-inline: 24px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--col, 300px)), 1fr)); gap: 48px; }
+.split { --col: 380px; gap: 20px 72px; align-items: end; }
+.lead { font-size: 19px; }
+.link { display: inline-block; padding: 10px 0; font-weight: 600; }
 
-/* ── NAV ── */
-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  background: color-mix(in srgb, var(--cream) 90%, transparent);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border);
-  transition: background .3s, border-color .3s;
-}
-.nav-in {
-  max-width: var(--max); margin: 0 auto; height: 58px;
-  padding: 0 var(--pad);
-  display: flex; align-items: center; gap: 1.75rem;
-}
-.logo {
-  font-family: var(--serif); font-size: 1.15rem; font-weight: 900;
-  color: var(--bark); text-decoration: none; letter-spacing: -.02em;
-  margin-right: auto;
-}
-.logo span { color: var(--terra2); }
-.nav-links { display: flex; gap: 1.75rem; list-style: none; }
-.nav-links a {
-  font-size: .82rem; font-weight: 500; color: var(--bark3);
-  text-decoration: none; transition: color .2s;
-}
-.nav-links a:hover { color: var(--terra2); }
-.nav-ctrl { display: flex; align-items: center; gap: .6rem; }
-.pill {
-  display: flex; background: var(--cream2); border: 1px solid var(--border);
-  border-radius: 6px; overflow: hidden;
-}
-.pill button {
-  padding: 4px 12px; border: none; background: transparent;
-  color: var(--bark3); font-family: var(--sans); font-size: .76rem;
-  font-weight: 500; cursor: pointer; transition: all .2s;
-}
-.pill button.on { background: var(--terra); color: #fff; }
-.thm {
-  width: 34px; height: 34px; border: 1px solid var(--border);
-  background: var(--cream2); border-radius: 6px; cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  font-size: .95rem; color: var(--bark3); transition: all .2s;
-}
-.thm:hover { border-color: var(--terra2); color: var(--terra2); }
+/* Header */
+.top { display: flex; flex-wrap: wrap; align-items: center; column-gap: 28px; padding-block: 12px; }
+.name { font: 20px var(--serif); text-decoration: none; padding: 8px 0; }
+.menu { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; column-gap: clamp(13px, 2vw, 28px); font-size: clamp(15px, 1.4vw, 16px); font-weight: 500; }
+.menu a { text-decoration: none; padding: 10px 0; }
+.lang { font: 600 15px var(--sans); color: var(--ground); background: var(--text); border: 0; border-radius: 999px; min-height: 36px; padding: 0 14px; cursor: pointer; }
+.lang:hover { background: var(--gold); }
 
-/* ── HERO ── */
-.hero {
-  min-height: 100vh;
-  padding: calc(58px + 5.5rem) var(--pad) 5rem;
-  display: flex; align-items: center;
-  background: var(--cream); position: relative; overflow: hidden;
-}
-.hero::before {
-  content: ''; position: absolute; inset: 0; pointer-events: none;
-  background-image:
-    linear-gradient(var(--border) 1px, transparent 1px),
-    linear-gradient(90deg, var(--border) 1px, transparent 1px);
-  background-size: 44px 44px; opacity: .3;
-  mask-image: radial-gradient(ellipse 80% 90% at 50% 50%, black 20%, transparent 100%);
-}
-.hero::after {
-  content: ''; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(ellipse 55% 65% at 85% 35%,
-    color-mix(in srgb, var(--terra2) 7%, transparent) 0%, transparent 70%);
-}
-.hero-in {
-  max-width: var(--max); margin: 0 auto; width: 100%;
-  position: relative; z-index: 1;
-}
-.eyebrow {
-  font-family: var(--mono); font-size: .75rem; font-weight: 500;
-  color: var(--terra2); letter-spacing: .13em; text-transform: uppercase;
-  margin-bottom: 1.25rem;
-  opacity: 0; animation: up .55s .1s forwards;
-}
-.eyebrow::before { content: '// '; opacity: .45; }
-h1 {
-  font-family: var(--serif); font-weight: 900;
-  font-size: clamp(3.5rem, 9.5vw, 8rem);
-  line-height: .93; letter-spacing: -.03em;
-  color: var(--bark); margin-bottom: .18em;
-  opacity: 0; animation: up .55s .2s forwards;
-}
-h1 .ac { color: var(--terra2); }
-.tagline {
-  font-family: var(--serif); font-weight: 700;
-  font-size: clamp(1.05rem, 2.5vw, 1.5rem);
-  color: var(--bark2); letter-spacing: -.01em;
-  margin-bottom: 1.5rem; line-height: 1.3;
-  opacity: 0; animation: up .55s .3s forwards;
-}
-.hero-desc {
-  font-size: .95rem; color: var(--bark3); max-width: 500px;
-  line-height: 1.8; margin-bottom: 2rem;
-  opacity: 0; animation: up .55s .4s forwards;
-}
-.actions {
-  display: flex; gap: .75rem; flex-wrap: wrap;
-  opacity: 0; animation: up .55s .5s forwards;
-}
-.btn-p {
-  display: inline-flex; align-items: center; gap: .45rem;
-  background: var(--terra); color: #fff;
-  padding: .68rem 1.6rem; border-radius: 7px;
-  font-family: var(--sans); font-size: .88rem; font-weight: 600;
-  text-decoration: none; border: none; cursor: pointer;
-  transition: all .2s;
-}
-.btn-p:hover { background: var(--terra2); transform: translateY(-2px); box-shadow: 0 8px 24px color-mix(in srgb, var(--terra) 22%, transparent); }
-.btn-o {
-  display: inline-flex; align-items: center; gap: .45rem;
-  background: transparent; color: var(--bark2);
-  padding: .68rem 1.6rem; border-radius: 7px;
-  font-family: var(--sans); font-size: .88rem; font-weight: 500;
-  text-decoration: none; border: 1.5px solid var(--border);
-  cursor: pointer; transition: all .2s;
-}
-.btn-o:hover { border-color: var(--bark3); color: var(--bark); transform: translateY(-2px); }
-.stats {
-  display: flex; gap: 2.5rem; flex-wrap: wrap;
-  margin-top: 3.5rem; padding-top: 2rem;
-  border-top: 1px solid var(--border);
-  opacity: 0; animation: up .55s .65s forwards;
-}
-.sn {
-  font-family: var(--serif); font-weight: 900;
-  font-size: 2.2rem; color: var(--terra); line-height: 1;
-  letter-spacing: -.02em;
-}
-.sl { font-size: .73rem; color: var(--bark3); margin-top: 3px; letter-spacing: .02em; }
+/* Hero */
+.hero { position: relative; min-height: 820px; }
+.hero canvas { position: absolute; inset: 0; height: 100%; }
+.hero-text { position: absolute; left: var(--edge); bottom: 44px; width: min(38%, 500px); }
+.hero-text p { padding-top: 18px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; padding-top: 22px; }
+.button { background: var(--text); color: var(--ground); font-weight: 700; text-decoration: none; padding: 12px 26px; border-radius: 999px; }
+.button:hover { color: var(--ground); background: var(--gold); }
 
-/* ── SECTION BASE ── */
-section { padding: 5.5rem var(--pad); }
-.sec { max-width: var(--max); margin: 0 auto; }
-.lbl {
-  font-family: var(--mono); font-size: .7rem; font-weight: 500;
-  color: var(--terra2); letter-spacing: .14em; text-transform: uppercase;
-  margin-bottom: .55rem; display: flex; align-items: center; gap: .5rem;
-}
-.lbl::before { content: ''; display: block; width: 18px; height: 1.5px; background: var(--terra2); }
-h2 {
-  font-family: var(--serif); font-weight: 900;
-  font-size: clamp(1.85rem, 4.5vw, 3rem);
-  line-height: 1.05; letter-spacing: -.025em;
-  color: var(--bark); margin-bottom: .65rem;
-}
-h2 .ac { color: var(--terra2); }
-.intro {
-  font-size: .95rem; color: var(--bark3); max-width: 520px;
-  line-height: 1.8; margin-bottom: 2.75rem;
-}
-hr { border: none; border-top: 1px solid var(--border); }
+/* Harness */
+.work { padding-top: var(--gap); }
+.combs { height: clamp(240px, 30vw, 420px); margin-top: 32px; }
+.steps { --col: 230px; gap: 32px 40px; padding-top: 24px; }
+.steps h3 { font-size: 25px; padding-bottom: 8px; }
+.steps li:nth-child(1) h3 { color: var(--pink); }
+.steps li:nth-child(2) h3 { color: var(--coral); }
+.steps li:nth-child(3) h3 { color: var(--gold); }
+.steps li:nth-child(4) h3 { color: var(--sky); }
+.work .lead { padding-top: 36px; }
 
-/* ── ABOUT ── */
-.about { background: var(--cream2); transition: background .3s; }
-.about-g { display: grid; grid-template-columns: 1.1fr .9fr; gap: 3.5rem; align-items: start; }
-.about-txt p { color: var(--bark2); line-height: 1.85; font-size: .95rem; margin-bottom: 1.1rem; }
-.about-txt p:last-child { margin-bottom: 0; }
-.about-txt strong { color: var(--bark); font-weight: 600; }
-.card {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--r); padding: 1.35rem 1.45rem;
-  transition: background .3s, border-color .3s; margin-bottom: .875rem;
-}
-.card:last-child { margin-bottom: 0; }
-.card-t {
-  font-size: .68rem; font-weight: 600; letter-spacing: .11em;
-  text-transform: uppercase; color: var(--bark3); margin-bottom: .875rem;
-  display: flex; align-items: center; gap: .45rem;
-}
-.card-t::before { content: ''; display: inline-block; width: 5px; height: 5px; background: var(--terra2); border-radius: 50%; flex-shrink: 0; }
-.tl { display: flex; flex-direction: column; gap: .65rem; }
-.tl-row { display: flex; gap: .75rem; font-size: .82rem; }
-.tl-yr { font-family: var(--mono); font-size: .69rem; color: var(--terra2); min-width: 34px; padding-top: 2px; }
-.tl-txt { color: var(--bark2); line-height: 1.5; }
-.tl-txt strong { color: var(--bark); font-weight: 500; }
-.chips { display: flex; flex-wrap: wrap; gap: .35rem; }
-.chip { font-size: .78rem; padding: 4px 12px; background: var(--cream2); border: 1px solid var(--border); border-radius: 20px; color: var(--bark2); }
+/* PraditecManager */
+.praditec { margin-top: var(--gap); background: var(--wine); display: flex; flex-wrap: wrap; }
+.praditec > * { flex: 1 1 420px; }
+.praditec-art { position: relative; min-height: clamp(300px, 44vw, 640px); }
+.praditec-art canvas { position: absolute; inset: 0; height: 100%; }
+.praditec-text { display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: clamp(40px, 6vw, 88px) var(--edge) clamp(40px, 6vw, 88px) clamp(24px, 5vw, 72px); }
+.praditec-text .lead { font-size: 20px; line-height: 1.5; }
+.praditec .stack { color: #FFB9C7; }
 
-/* ── PROJECTS ── */
-.proj-g { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
-.pc {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--r); padding: 1.65rem;
-  display: flex; flex-direction: column; transition: all .22s;
-}
-.pc:hover { border-color: var(--terra2); box-shadow: 0 6px 28px color-mix(in srgb, var(--terra2) 10%, transparent); transform: translateY(-3px); }
-.pc.wide {
-  grid-column: span 2;
-  background: color-mix(in srgb, var(--sand) 25%, var(--surface));
-  border-color: color-mix(in srgb, var(--terra2) 28%, var(--border));
-}
-.badge {
-  display: inline-flex; align-items: center; gap: .3rem;
-  font-size: .65rem; font-weight: 600; letter-spacing: .08em;
-  text-transform: uppercase; border-radius: 4px;
-  padding: 2px 9px; margin-bottom: .8rem; width: fit-content;
-}
-.b-priv { color: var(--bark3); background: var(--cream2); border: 1px solid var(--border); }
-.b-cli  { color: var(--terra); background: color-mix(in srgb, var(--terra) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--terra) 28%, var(--border)); }
-.b-wip  { color: #1a5c8a; background: #e6f4ff; border: 1px solid #b3d9f5; }
-[data-theme="dark"] .b-wip { color: #89c8f0; background: #0c2033; border-color: #1a4a6a; }
-h3 {
-  font-family: var(--serif); font-weight: 700;
-  font-size: 1.25rem; color: var(--bark); margin-bottom: .45rem;
-  letter-spacing: -.015em; line-height: 1.2;
-}
-.pdesc { font-size: .85rem; color: var(--bark2); line-height: 1.75; margin-bottom: 1.1rem; flex: 1; }
-.nums { display: flex; gap: 1.5rem; margin-bottom: 1.1rem; }
-.nn { font-family: var(--serif); font-weight: 900; font-size: 1.4rem; color: var(--terra); line-height: 1; }
-.nl { font-size: .67rem; color: var(--bark3); margin-top: 2px; letter-spacing: .03em; }
-.tags { display: flex; flex-wrap: wrap; gap: .3rem; margin-bottom: 1rem; }
-.tag { font-family: var(--mono); font-size: .65rem; padding: 2px 8px; background: var(--cream2); border: 1px solid var(--border); border-radius: 4px; color: var(--bark3); }
-.plink { font-size: .8rem; font-weight: 500; color: var(--terra); text-decoration: none; display: inline-flex; align-items: center; gap: .3rem; transition: gap .18s; margin-top: auto; }
-.plink:hover { gap: .5rem; }
+/* Leadership */
+.leadership { padding-block: var(--gap); }
+.leadership h2 { max-width: 17em; }
+.leadership .grid { gap: 56px 48px; padding-top: clamp(36px, 5vw, 64px); }
+.leadership canvas { height: 380px; }
+.leadership h3 { padding: 20px 0 10px; }
 
-/* ── SKILLS ── */
-.skills { background: var(--cream2); transition: background .3s; }
-.sk-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 1rem; }
-.sk {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--r); padding: 1.25rem 1.35rem;
-  transition: background .3s, border-color .3s;
-}
-.sk-t {
-  font-size: .67rem; font-weight: 600; letter-spacing: .11em;
-  text-transform: uppercase; color: var(--bark3); margin-bottom: .8rem;
-  display: flex; align-items: center; gap: .45rem;
-}
-.sk-t::before { content: ''; display: inline-block; width: 5px; height: 5px; background: var(--terra2); border-radius: 50%; flex-shrink: 0; }
+/* Other projects */
+.others { background: var(--indigo); padding-block: clamp(64px, 8vw, 120px); }
+.others article { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.others h3 { font-size: 28px; }
+.others .stack { color: #C3CEFF; }
 
-/* ── CONTACT ── */
-.ct-g { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: start; }
-.ct-txt p { font-size: .95rem; color: var(--bark2); line-height: 1.82; margin-bottom: 1rem; }
-.ct-links { display: flex; flex-direction: column; gap: .8rem; }
-.clink {
-  display: flex; align-items: center; gap: .9rem;
-  padding: 1rem 1.25rem; background: var(--surface);
-  border: 1px solid var(--border); border-radius: var(--r);
-  text-decoration: none; color: var(--bark); transition: all .2s;
-}
-.clink:hover { border-color: var(--terra2); background: color-mix(in srgb, var(--terra2) 5%, var(--surface)); transform: translateX(4px); }
-.cicon {
-  width: 38px; height: 38px; display: flex; align-items: center;
-  justify-content: center; background: var(--cream2);
-  border: 1px solid var(--border); border-radius: 7px;
-  font-family: var(--mono); font-size: .82rem; font-weight: 500;
-  color: var(--terra2); flex-shrink: 0;
-}
-.cbody strong { display: block; font-size: .83rem; font-weight: 600; margin-bottom: 1px; color: var(--bark); }
-.cbody span { font-size: .76rem; color: var(--bark3); }
+/* Career */
+.career { padding-block: var(--gap) clamp(40px, 5vw, 72px); }
+.career .grid { --col: 400px; gap: 56px 88px; }
+.career-text { display: flex; flex-direction: column; gap: 20px; }
+.skills { display: grid; gap: 14px; padding-top: 12px; }
+.skills dt { font-weight: 700; color: var(--gold); }
+.path { position: relative; padding-left: 72px; }
+.path canvas { position: absolute; left: 0; top: 0; width: 64px; height: 100%; }
+.path ol { display: grid; grid-template-rows: repeat(7, minmax(84px, 1fr)); height: 100%; }
+.path li { display: flex; flex-direction: column; justify-content: center; line-height: 1.35; }
+.path strong { font-size: 20px; font-weight: 600; }
+.path span { color: var(--muted); }
 
-/* ── FOOTER ── */
-footer {
-  padding: 1.75rem var(--pad); border-top: 1px solid var(--border);
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 1rem; flex-wrap: wrap;
-}
-footer p { font-size: .75rem; color: var(--bark3); font-family: var(--mono); }
-footer a { color: var(--terra2); text-decoration: none; }
-.back { font-family: var(--mono); font-size: .73rem; color: var(--bark3); text-decoration: none; transition: color .2s; }
-.back:hover { color: var(--terra2); }
+/* Contact */
+.contact { padding-top: clamp(40px, 5vw, 72px); }
+.contact h2 { font-size: clamp(36px, 5vw, 68px); line-height: 1.05; padding-bottom: 18px; }
+.contact ul { font-size: 19px; }
+.contact .link { overflow-wrap: anywhere; }
+.contact canvas { height: clamp(280px, 34vw, 500px); margin-top: 48px; }
 
-/* ── ANIM ── */
-@keyframes up {
-  from { opacity: 0; transform: translateY(18px); }
-  to   { opacity: 1; transform: translateY(0); }
+/* Keep this breakpoint in step with WIDE in the script. */
+@media (max-width: 860px) {
+  .hero { min-height: 0; }
+  .hero canvas { position: static; height: 400px; }
+  .hero-text { position: static; width: auto; padding: 32px 24px 8px; }
 }
-.rev { opacity: 0; transform: translateY(22px); transition: opacity .55s ease, transform .55s ease; }
-.rev.in { opacity: 1; transform: none; }
-
-/* ── RESPONSIVE ── */
-@media (max-width: 768px) {
-  .nav-links { display: none; }
-  h1 { font-size: clamp(2.5rem, 12.5vw, 8rem); }
-  .about-g, .ct-g { grid-template-columns: 1fr; gap: 2rem; }
-  .proj-g { grid-template-columns: 1fr; }
-  .pc.wide { grid-column: span 1; }
-  .stats { gap: 1.75rem; }
+@media (max-width: 600px) {
+  .top { justify-content: space-between; }
+  .menu { order: 1; width: 100%; margin-left: 0; }
 }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
-<body class="lang-es">
+<body>
 
-<nav>
-  <div class="nav-in">
-    <a href="#" class="logo">FCS<span>.</span></a>
-    <ul class="nav-links">
-      <li><a href="#about"><span class="en">About</span><span class="es">Sobre mí</span></a></li>
-      <li><a href="#projects"><span class="en">Projects</span><span class="es">Proyectos</span></a></li>
-      <li><a href="#skills">Stack</a></li>
-      <li><a href="#contact"><span class="en">Contact</span><span class="es">Contacto</span></a></li>
-    </ul>
-    <div class="nav-ctrl">
-      <div class="pill">
-        <button class="on" id="btn-es" onclick="setLang('es')">ES</button>
-        <button id="btn-en" onclick="setLang('en')">EN</button>
-      </div>
-      <button class="thm" id="thm-btn" onclick="toggleTheme()" aria-label="Toggle theme">☀</button>
-    </div>
-  </div>
-</nav>
+<!-- Spanish is the source text. data-en holds the English version; data-en-label does the same for aria-label. -->
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-in">
-    <p class="eyebrow en">Tech Lead · Python & .NET · Oaxaca, México</p>
-    <p class="eyebrow es">Tech Lead · Python y .NET · Oaxaca, México</p>
+<header class="wrap top">
+  <a class="name" href="#inicio">Fabián Ángeles</a>
+  <nav class="menu" aria-label="Secciones" data-en-label="Sections">
+    <a href="#trabajo" data-en="Work">Trabajo</a>
+    <a href="#liderazgo" data-en="Leadership">Liderazgo</a>
+    <a href="#trayectoria" data-en="Career">Trayectoria</a>
+    <a href="#contacto" data-en="Contact">Contacto</a>
+  </nav>
+  <button class="lang" id="lang" type="button" lang="en" aria-label="Switch to English">EN</button>
+</header>
 
-    <h1 class="en">I LEAD<span class="ac">.</span><br>I BUILD<span class="ac">.</span></h1>
-    <h1 class="es">LIDERO<span class="ac">.</span><br>CONSTRUYO<span class="ac">.</span></h1>
-
-    <p class="tagline en">I turn business problems into working software.</p>
-    <p class="tagline es">Convierto problemas de negocio en software que funciona.</p>
-
-    <p class="hero-desc en">Tech Lead at Dynofleet with a background in economics. I lead a development team, define engineering standards, and build end-to-end software for freelance clients — in Python or .NET, whatever the problem needs.</p>
-    <p class="hero-desc es">Tech Lead en Dynofleet, con formación en economía. Lidero un equipo de desarrollo, defino estándares de ingeniería y construyo software de punta a punta para clientes freelance, en Python o .NET, según lo que el problema necesite.</p>
-
+<main>
+<section class="hero" id="inicio">
+  <canvas data-art="telar" role="img" aria-label="Un nudo de hilos de colores se ordena y se teje hasta formar un tapiz: un atardecer sobre los cerros y los agaves de Oaxaca" data-en-label="A knot of coloured threads untangles and weaves into a tapestry: a sunset over the hills and agaves of Oaxaca"></canvas>
+  <div class="hero-text">
+    <h1 data-en="I lead teams that build with AI without letting go of quality">Lidero equipos que desarrollan con IA sin soltar la calidad</h1>
+    <p data-en="I'm Fabián Ángeles Cruz Silva, Tech Lead at Dynofleet (formerly 123 Sourcing), a 4PL logistics company. I coordinate 5–6 developers and turn tangled problems into systems the team can use.">Soy Fabián Ángeles Cruz Silva, Tech Lead en Dynofleet (antes 123 Sourcing), empresa de logística 4PL. Coordino a 5–6 desarrolladores y convierto problemas enredados en sistemas que el equipo puede usar.</p>
     <div class="actions">
-      <a href="#projects" class="btn-p"><span class="en">See my work →</span><span class="es">Ver mi trabajo →</span></a>
-      <a href="#contact" class="btn-o"><span class="en">Get in touch</span><span class="es">Contáctame</span></a>
-    </div>
-
-    <div class="stats">
-      <div><div class="sn">3</div><div class="sl en">Years shipping to production</div><div class="sl es">Años en producción</div></div>
-      <div><div class="sn">5–6</div><div class="sl en">Developers led</div><div class="sl es">Devs que lidero</div></div>
-      <div><div class="sn">3</div><div class="sl en">Products under shared standards</div><div class="sl es">Productos con estándares compartidos</div></div>
-      <div><div class="sn">350–450</div><div class="sl en">Printers billed / mo (freelance)</div><div class="sl es">Impresoras facturadas / mes (freelance)</div></div>
+      <a class="button" href="mailto:cruzfabian292@gmail.com" data-en="Email me">Escríbeme</a>
+      <a class="link" href="#trabajo" data-en="See my work">Ver mi trabajo</a>
     </div>
   </div>
 </section>
 
-<hr>
+<section class="work" id="trabajo">
+  <div class="wrap grid split">
+    <h2 data-en="An AI harness that combs the team's work">Un harness de IA que peina el trabajo del equipo</h2>
+    <p data-en="I created it in November 2026 as a repository with our development standards. The organization adopted it, and today it connects Claude Code, GitHub Copilot and OpenCode to the way we work. Every change goes through a PR and needs my approval.">Lo creé en noviembre de 2026 como un repositorio con los estándares de desarrollo. La organización lo adoptó y hoy conecta a Claude Code, GitHub Copilot y OpenCode con nuestra forma de trabajar. Todo cambio entra por PR y pasa por mi aprobación.</p>
+  </div>
+  <canvas class="combs" data-art="peines" role="img" aria-label="Hilos desordenados que pasan por cuatro peines de telar y salen cada vez más alineados" data-en-label="Tangled threads pass through four loom combs and come out more aligned each time"></canvas>
+  <ol class="wrap grid steps">
+    <li><h3>Ticket</h3><p data-en="Skills that write epics and tickets with scope and acceptance criteria, and assign the tasks.">Skills que redactan épicas y tickets con alcance y criterios de aceptación, y asignan las tareas.</p></li>
+    <li><h3 data-en="Code">Código</h3><p data-en="A core of standards that is always on, plus rules that load when you touch backend, screens or reports. Agents are blocked from reading credentials.">Un núcleo de estándares siempre activo y reglas que se cargan al tocar backend, pantallas o reportes. La lectura de credenciales está bloqueada.</p></li>
+    <li><h3>Pull request</h3><p data-en="14 automated checks on the lines each PR adds, plus a self-review by the developer.">14 controles automáticos sobre las líneas que agrega cada PR, más una autorrevisión del dev.</p></li>
+    <li><h3 data-en="Human review">Revisión humana</h3><p data-en="Depth follows the impact of the change. AI prepares the analysis; a person decides.">La profundidad depende del impacto del cambio. La IA prepara el análisis; una persona decide.</p></li>
+  </ol>
+  <p class="wrap lead" data-en="Today it covers 6 products and has 22 tests that guard the harness itself.">Hoy cubre 6 productos y tiene 22 pruebas que cuidan al propio harness.</p>
+</section>
 
-<!-- ABOUT -->
-<section class="about" id="about">
-  <div class="sec">
-    <p class="lbl rev"><span class="en">Background</span><span class="es">Quién soy</span></p>
-    <h2 class="rev"><span class="en">The problem comes <span class="ac">first.</span></span><span class="es">El problema <span class="ac">primero.</span></span></h2>
-    <div class="about-g">
-      <div class="about-txt rev">
-        <p class="en">My path wasn't the typical one: I studied economics at UNAM, worked in technical support, and trained as a developer while working. Economics left me a habit — asking <strong>why</strong> a system needs to exist before thinking about <strong>how</strong> to build it.</p>
-        <p class="es">Mi camino no fue el típico: estudié economía en la UNAM, trabajé en soporte técnico y me formé como desarrollador mientras trabajaba. La economía me dejó una costumbre: preguntar <strong>por qué</strong> debe existir un sistema antes de pensar en <strong>cómo</strong> construirlo.</p>
+<section class="praditec">
+  <div class="praditec-art">
+    <canvas data-art="numero" role="img" aria-label="Tapiz con el número 350–450 tejido" data-en-label="Tapestry with the number 350–450 woven into it"></canvas>
+  </div>
+  <div class="praditec-text">
+    <h2>PraditecManager</h2>
+    <p class="lead" data-en="It bills between 350 and 450 printers a month, from the scanned page to the PDF in Drive.">Factura entre 350 y 450 impresoras al mes, desde el papel escaneado hasta el PDF en Drive.</p>
+    <p data-en="I designed and built it end to end for a managed print services company with a government contract. It reads the meters with Azure AI Document Intelligence, calculates billing for fixed, per-use and unlimited contracts, and files one PDF per device, organized by client and month.">Lo diseñé y construí de punta a punta para una empresa de servicios de impresión administrados con contrato gubernamental. Lee los contadores con Azure AI Document Intelligence, calcula el cobro por contrato fijo, por uso o ilimitado, y archiva un PDF por equipo, ordenado por cliente y mes.</p>
+    <p data-en="Delivered in 4 months. It is in production and I maintain it today.">Entregado en 4 meses. Está en producción y hoy le doy mantenimiento.</p>
+    <p class="stack">C#, .NET 8, ASP.NET Core, WPF (MVVM), Entity Framework Core, SQL Server</p>
+  </div>
+</section>
 
-        <p class="en">Today I'm <strong>Tech Lead at Dynofleet</strong> (formerly 123 Sourcing), a 4PL logistics company. I lead 5–6 developers within a 13-person engineering team and define the standards shared by our three products. Before that role, I proposed the role-based team structure the department still works with.</p>
-        <p class="es">Hoy soy <strong>Tech Lead en Dynofleet</strong> (antes 123 Sourcing), empresa de logística 4PL. Coordino a 5–6 desarrolladores dentro de un equipo de ingeniería de 13 personas y defino los estándares que comparten nuestros tres productos. Antes de ese rol propuse la estructura por roles con la que hoy trabaja el área.</p>
+<section class="wrap leadership" id="liderazgo">
+  <h2 data-en="I see a team problem and build a system for everyone">Veo un problema del equipo y construyo un sistema para todos</h2>
+  <div class="grid">
+    <article>
+      <canvas data-art="roles" role="img" aria-label="Tapiz con cuatro personas, cada una de un color" data-en-label="Tapestry of four people, each in a different colour"></canvas>
+      <h3 data-en="A role for each responsibility">Un rol para cada responsabilidad</h3>
+      <p data-en="One person held the planning, the work and the client contact. I proposed splitting those responsibilities into roles. The company adopted the proposal and the structure has been in place for two years.">Una sola persona concentraba la planeación, el trabajo y el contacto con el cliente. Propuse separar esas responsabilidades por roles. La empresa adoptó la propuesta y la estructura lleva dos años vigente.</p>
+    </article>
+    <article>
+      <canvas data-art="modulos" role="img" aria-label="Tapiz con la misma flor repetida en tres colores" data-en-label="Tapestry with the same flower repeated in three colours"></canvas>
+      <h3 data-en="One module, three products">Un módulo, tres productos</h3>
+      <p data-en="I turned the error and response handling standard into reusable modules, adopted in Dynofleet, Intransit and Efivio. That removed logic that was repeated in every view.">Convertí el estándar de manejo de errores y respuestas en módulos reutilizables, adoptados en Dynofleet, Intransit y Efivio. Eso eliminó lógica que se repetía en cada vista.</p>
+    </article>
+    <article>
+      <canvas data-art="ojo" role="img" aria-label="Tapiz con un ojo abierto" data-en-label="Tapestry of an open eye"></canvas>
+      <h3 data-en="Seeing risk in time">Ver el riesgo a tiempo</h3>
+      <p data-en="I led the reports migration. I found and prioritized files shared across organizations, routes without authentication and errors that were shown as success.">Lideré la migración de reportes. Detecté y prioricé archivos compartidos entre organizaciones, rutas sin autenticación y errores que se mostraban como éxito.</p>
+    </article>
+  </div>
+</section>
 
-        <p class="en">On the side, I build for <strong>freelance clients</strong>: two industries, two stacks, from idea to delivery and maintenance. The problem defines the tool.</p>
-        <p class="es">Por fuera, construyo para <strong>clientes freelance</strong>: dos industrias, dos stacks distintos, desde la idea hasta la entrega y el mantenimiento. El problema define la herramienta.</p>
-      </div>
-      <div class="rev">
-        <div class="card">
-          <div class="card-t"><span class="en">Career path</span><span class="es">Trayectoria</span></div>
-          <div class="tl">
-            <div class="tl-row"><div class="tl-yr">2026</div><div class="tl-txt en"><strong>Tech Lead</strong> @ Dynofleet · internal promotion</div><div class="tl-txt es"><strong>Tech Lead</strong> en Dynofleet · promoción interna</div></div>
-            <div class="tl-row"><div class="tl-yr">2025</div><div class="tl-txt en"><strong>Dev Accelerator Program</strong> — AI Native + Full Stack · 1 year, completed</div><div class="tl-txt es"><strong>Dev Accelerator Program</strong> — AI Native + Full Stack · 1 año, completado</div></div>
-            <div class="tl-row"><div class="tl-yr">2024</div><div class="tl-txt en"><strong>Freelance Developer</strong> · Java and .NET clients</div><div class="tl-txt es"><strong>Desarrollador Freelance</strong> · clientes en Java y .NET</div></div>
-            <div class="tl-row"><div class="tl-yr">2023</div><div class="tl-txt en"><strong>Full Stack Developer</strong> @ 123 Sourcing (now Dynofleet)</div><div class="tl-txt es"><strong>Full Stack Developer</strong> en 123 Sourcing (hoy Dynofleet)</div></div>
-            <div class="tl-row"><div class="tl-yr">2022</div><div class="tl-txt en"><strong>Technical Support</strong> @ OFISA SHARP · Oracle ONE in parallel</div><div class="tl-txt es"><strong>Soporte Técnico</strong> en OFISA SHARP · Oracle ONE en paralelo</div></div>
-            <div class="tl-row"><div class="tl-yr">2016</div><div class="tl-txt en"><strong>Economics</strong> at UNAM — where business thinking began</div><div class="tl-txt es"><strong>Economía</strong> en la UNAM — donde empezó el pensamiento de negocio</div></div>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-t"><span class="en">Open to</span><span class="es">Disponible para</span></div>
-          <div class="chips">
-            <span class="chip"><span class="en">Remote Tech Lead</span><span class="es">Tech Lead remoto</span></span>
-            <span class="chip">Freelance</span>
-            <span class="chip"><span class="en">Contract</span><span class="es">Por contrato</span></span>
-            <span class="chip">Backend Python / .NET</span>
-          </div>
-        </div>
-      </div>
+<section class="others" aria-label="Otros proyectos" data-en-label="Other projects">
+  <div class="wrap grid">
+    <article>
+      <h3 data-en="Logistics platform">Plataforma logística</h3>
+      <p data-en="Shipment tracking, inventory and billing for 4PL operations, with real-time dashboards. Internal Dynofleet system.">Seguimiento de envíos, inventario y facturación para operación 4PL, con dashboards en tiempo real. Sistema interno de Dynofleet.</p>
+      <p class="stack">Python, Flask, PostgreSQL, Redis, AWS</p>
+    </article>
+    <article>
+      <h3 data-en="Sales and delivery notes">Ventas y remisiones</h3>
+      <p data-en="Desktop application for a local business: clients, sales, notes, accounts receivable and payments.">Aplicación de escritorio para un negocio local: clientes, ventas, notas, cuentas por cobrar y pagos.</p>
+      <p class="stack">Java, Swing, MySQL</p>
+      <a class="link" href="https://github.com/FabianAngelesCS/notasRemsionSanAntonio" data-en="See the code on GitHub">Ver el código en GitHub</a>
+    </article>
+    <article>
+      <h3>FideloBot</h3>
+      <p data-en="MVP, not launched. Loyalty platform with a web dashboard and a Telegram bot. I built the full backend; Carolina Terreros and I planned it together.">MVP, no lanzado. Fidelización con panel web y bot de Telegram. Construí el backend completo; la planeación la hice con Carolina Terreros.</p>
+      <p class="stack">Django, DRF, PostgreSQL</p>
+      <a class="link" href="https://github.com/cterreros/Fidelo-bot-backend" data-en="See the code on GitHub">Ver el código en GitHub</a>
+    </article>
+  </div>
+</section>
+
+<section class="career" id="trayectoria">
+  <div class="wrap grid">
+    <div class="career-text">
+      <h2 data-en="From economics to technical leadership">De la economía al liderazgo técnico</h2>
+      <p data-en="I studied economics at UNAM, worked in technical support and trained as a developer while working. Economics left me something I use every day: asking why a system should exist before thinking about how to build it.">Estudié economía en la UNAM, trabajé en soporte técnico y me formé como desarrollador mientras trabajaba. La economía me dejó algo que uso todos los días: preguntar por qué debe existir un sistema antes de pensar cómo construirlo.</p>
+      <p data-en="In May 2026 I was promoted to Tech Lead. My next step is Engineering Manager.">En mayo de 2026 me promovieron a Tech Lead. Mi siguiente paso es Engineering Manager.</p>
+      <dl class="skills">
+        <div><dt>Backend</dt><dd>Python, Flask, Django, SQLAlchemy, C#, .NET 8, ASP.NET Core</dd></div>
+        <div><dt data-en="Data and cloud">Datos y nube</dt><dd>PostgreSQL, SQL Server, MySQL, Redis, AWS S3, AWS Lambda, Azure AI</dd></div>
+        <div><dt data-en="Interface">Interfaz</dt><dd>JavaScript, DataTables, WPF, Java Swing</dd></div>
+        <div><dt data-en="Team and AI">Equipo e IA</dt><dd data-en="Code review, Jira, Confluence, Claude Code, GitHub Copilot">Revisión de código, Jira, Confluence, Claude Code, GitHub Copilot</dd></div>
+      </dl>
+    </div>
+    <div class="path">
+      <canvas data-art="hilo" aria-hidden="true"></canvas>
+      <ol>
+        <li><strong>Tech Lead</strong><span data-en="Dynofleet, 2026 – today">Dynofleet, 2026 – hoy</span></li>
+        <li><strong>AI Native + Full Stack</strong><span>Dev Accelerator Program, 2025 – 2026</span></li>
+        <li><strong data-en="Freelance developer">Desarrollador freelance</strong><span data-en="Java and .NET clients, 2024 – today">Clientes en Java y .NET, 2024 – hoy</span></li>
+        <li><strong>Full Stack Developer</strong><span data-en="123 Sourcing, now Dynofleet, 2023 – 2026">123 Sourcing, hoy Dynofleet, 2023 – 2026</span></li>
+        <li><strong>Front-end</strong><span>Oracle Next Education + Alura, 2022 – 2023</span></li>
+        <li><strong data-en="Technical support">Soporte técnico</strong><span>OFISA SHARP, 2022 – 2023</span></li>
+        <li><strong data-en="Economics, 2 years completed">Economía, 2 años cursados</strong><span>UNAM, 2016 – 2018</span></li>
+      </ol>
     </div>
   </div>
 </section>
 
-<hr>
-
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="sec">
-    <p class="lbl rev"><span class="en">Selected Work</span><span class="es">Proyectos</span></p>
-    <h2 class="rev"><span class="en">Built for <span class="ac">real clients.</span></span><span class="es">Para <span class="ac">clientes reales.</span></span></h2>
-    <p class="intro rev en">Not tutorials. Not demos. Every project here was built to solve a real business problem.</p>
-    <p class="intro rev es">No tutoriales. No demos. Cada proyecto aquí fue construido para resolver un problema real de negocio.</p>
-
-    <div class="proj-g">
-
-      <!-- PraditecManager -->
-      <div class="pc wide rev">
-        <div class="badge b-priv">🔒 <span class="en">Private — Freelance client · Delivered 2026</span><span class="es">Privado — Cliente freelance · Entregado en 2026</span></div>
-        <h3>PraditecManager</h3>
-        <p class="pdesc en">Desktop system for a government-contracted managed print services company. It automates monthly counter readings and billing for 350–450 printers: it loads scanned PDFs, extracts meter readings with Azure AI Document Intelligence (OCR), calculates billing per contract type (fixed, per-use, unlimited), generates a billing PDF per device, and uploads everything to Google Drive organized by client and month. Delivered in 4 months; I maintain it today.</p>
-        <p class="pdesc es">Sistema de escritorio para una empresa de servicios de impresión administrados con contrato gubernamental. Automatiza la lectura de contadores y la facturación mensual de 350–450 impresoras: carga PDFs escaneados, extrae lecturas con Azure AI Document Intelligence (OCR), calcula el cobro por tipo de contrato (fijo, por uso e ilimitado), genera un PDF por equipo y sube todo a Google Drive, organizado por cliente y mes. Entregado en 4 meses; hoy le doy mantenimiento.</p>
-        <div class="nums">
-          <div><div class="nn">350–450</div><div class="nl en">printers / month</div><div class="nl es">impresoras / mes</div></div>
-          <div><div class="nn">3</div><div class="nl en">contract types</div><div class="nl es">tipos de contrato</div></div>
-          <div><div class="nn">4</div><div class="nl en">months to delivery</div><div class="nl es">meses a la entrega</div></div>
-        </div>
-        <div class="tags">
-          <span class="tag">C# .NET 8</span><span class="tag">ASP.NET Core</span><span class="tag">WPF + MVVM</span>
-          <span class="tag">Entity Framework Core</span><span class="tag">Azure AI OCR</span>
-          <span class="tag">SQL Server</span><span class="tag">Google Drive API</span><span class="tag">PDFsharp</span>
-        </div>
-      </div>
-
-      <!-- Dynofleet: engineering standards -->
-      <div class="pc rev">
-        <div class="badge b-priv">🔒 <span class="en">Internal · Dynofleet · Tech Lead</span><span class="es">Interno · Dynofleet · Tech Lead</span></div>
-        <h3 class="en">Engineering Standards Across 3 Products</h3>
-        <h3 class="es">Estándares de ingeniería para 3 productos</h3>
-        <p class="pdesc en">I defined backend and frontend standards shared by Dynofleet, Intransit, and Efivio, and turned the error and response handling standard into reusable modules the team imports instead of remembering. I also led the reports migration, catching risks such as unauthenticated routes and files shared across organizations.</p>
-        <p class="pdesc es">Definí estándares de backend y frontend compartidos por Dynofleet, Intransit y Efivio, y convertí el estándar de manejo de errores y respuestas en módulos reutilizables que el equipo importa en lugar de recordar. También lideré la migración de reportes, detectando riesgos como rutas sin autenticación y archivos compartidos entre organizaciones.</p>
-        <div class="tags">
-          <span class="tag">Python</span><span class="tag">Flask</span><span class="tag">SQLAlchemy</span>
-          <span class="tag">PostgreSQL</span><span class="tag">Code Review</span><span class="tag">Jira</span>
-        </div>
-      </div>
-
-      <!-- Dynofleet: logistics platform -->
-      <div class="pc rev">
-        <div class="badge b-priv">🔒 <span class="en">Internal · Dynofleet · Full Stack</span><span class="es">Interno · Dynofleet · Full Stack</span></div>
-        <h3 class="en">Logistics Management Platform</h3>
-        <h3 class="es">Plataforma de gestión logística</h3>
-        <p class="pdesc en">Internal systems for a 4PL logistics company: shipment tracking, inventory, and billing, plus real-time dashboards for operational decisions. Along the way I proposed the role-based team structure (dev leads, developers, architecture, product owner) the company adopted and still uses.</p>
-        <p class="pdesc es">Sistemas internos para una empresa de logística 4PL: seguimiento de envíos, inventario y facturación, además de dashboards en tiempo real para decisiones operativas. En ese periodo propuse la estructura de trabajo por roles (líderes de desarrollo, devs, arquitectura y product owner) que la empresa adoptó y sigue usando.</p>
-        <div class="tags">
-          <span class="tag">Python</span><span class="tag">Flask</span><span class="tag">PostgreSQL</span>
-          <span class="tag">Redis</span><span class="tag">AWS S3</span><span class="tag">AWS Lambda</span>
-          <span class="tag">JavaScript</span><span class="tag">DataTables</span>
-        </div>
-      </div>
-
-      <!-- Notas de Remisión -->
-      <div class="pc rev">
-        <div class="badge b-cli"><span class="en">Freelance Client</span><span class="es">Cliente Freelance</span></div>
-        <h3 class="en">Sales & Invoice System</h3>
-        <h3 class="es">Sistema de Ventas y Remisiones</h3>
-        <p class="pdesc en">Desktop application for a local business to manage clients, sales, remission notes, accounts receivable, and payment tracking. Full CRUD system with automated invoice generation and credit management.</p>
-        <p class="pdesc es">Aplicación de escritorio para un negocio local: clientes, ventas, notas de remisión, cuentas por cobrar y pagos. CRUD completo con generación automática de remisiones y gestión de crédito.</p>
-        <div class="tags">
-          <span class="tag">Java</span><span class="tag">Swing</span><span class="tag">MySQL</span>
-        </div>
-        <a href="https://github.com/FabianAngelesCS/notasRemsionSanAntonio" class="plink" target="_blank"><span class="en">View on GitHub →</span><span class="es">Ver en GitHub →</span></a>
-      </div>
-
-      <!-- FideloBot -->
-      <div class="pc rev">
-        <div class="badge b-wip"><span class="en">MVP · Not launched</span><span class="es">MVP · No lanzado</span></div>
-        <h3>FideloBot</h3>
-        <p class="pdesc en">SaaS loyalty platform: web dashboard for businesses + Telegram bot for end customers, with an automated points system and multi-business support. I built the full backend as my Dev Accelerator Program final project; planning was done together with Carolina Terreros.</p>
-        <p class="pdesc es">Plataforma SaaS de fidelización: panel web para negocios y bot de Telegram para clientes finales, con sistema de puntos automático y soporte para varios negocios. Construí el backend completo como proyecto final del Dev Accelerator Program; la planeación la hice junto con Carolina Terreros.</p>
-        <div class="tags">
-          <span class="tag">Django</span><span class="tag">DRF</span>
-          <span class="tag">PostgreSQL</span><span class="tag">python-telegram-bot</span>
-        </div>
-        <a href="https://github.com/cterreros/Fidelo-bot-backend" class="plink" target="_blank"><span class="en">View on GitHub →</span><span class="es">Ver en GitHub →</span></a>
-      </div>
-
+<section class="contact" id="contacto">
+  <div class="wrap grid split">
+    <div>
+      <h2 data-en="What do you want to untangle?">¿Qué quieres desenredar?</h2>
+      <p class="lead" data-en="I'm open to Tech Lead roles, working remotely from Oaxaca, Mexico. I reply within 24 hours.">Estoy abierto a roles de Tech Lead, en remoto desde Oaxaca, México. Respondo en menos de 24 horas.</p>
     </div>
+    <ul>
+      <li><a class="link" href="mailto:cruzfabian292@gmail.com">cruzfabian292@gmail.com</a></li>
+      <li><a class="link" href="https://linkedin.com/in/fabianangelescs">LinkedIn, fabianangelescs</a></li>
+      <li><a class="link" href="https://github.com/FabianAngelesCS">GitHub, FabianAngelesCS</a></li>
+    </ul>
   </div>
+  <canvas data-art="noche" role="img" aria-label="El mismo paisaje tejido, ahora de noche y con luna" data-en-label="The same woven landscape, now at night under the moon"></canvas>
 </section>
-
-<hr>
-
-<!-- SKILLS -->
-<section class="skills" id="skills">
-  <div class="sec">
-    <p class="lbl rev"><span class="en">Technical Stack</span><span class="es">Stack Técnico</span></p>
-    <h2 class="rev"><span class="en">The problem defines the <span class="ac">tool.</span></span><span class="es">El problema define la <span class="ac">herramienta.</span></span></h2>
-    <div class="sk-g rev">
-      <div class="sk">
-        <div class="sk-t"><span class="en">Leadership</span><span class="es">Liderazgo</span></div>
-        <div class="chips">
-          <span class="chip"><span class="en">Tech leadership</span><span class="es">Liderazgo técnico</span></span>
-          <span class="chip"><span class="en">Code review</span><span class="es">Revisión de código</span></span>
-          <span class="chip"><span class="en">Engineering standards</span><span class="es">Estándares de ingeniería</span></span>
-          <span class="chip">Jira</span><span class="chip">Agile / Scrum</span>
-        </div>
-      </div>
-      <div class="sk">
-        <div class="sk-t"><span class="en">Languages</span><span class="es">Lenguajes</span></div>
-        <div class="chips">
-          <span class="chip">Python</span><span class="chip">C#</span><span class="chip">Java</span>
-          <span class="chip">JavaScript</span><span class="chip">SQL</span><span class="chip">HTML / CSS</span>
-        </div>
-      </div>
-      <div class="sk">
-        <div class="sk-t">Backend</div>
-        <div class="chips">
-          <span class="chip">Flask</span><span class="chip">Django</span>
-          <span class="chip">ASP.NET Core</span><span class="chip">REST APIs</span>
-          <span class="chip">SQLAlchemy</span><span class="chip">EF Core</span>
-        </div>
-      </div>
-      <div class="sk">
-        <div class="sk-t"><span class="en">Desktop</span><span class="es">Escritorio</span></div>
-        <div class="chips">
-          <span class="chip">WPF .NET 8</span><span class="chip">MVVM</span><span class="chip">Java Swing</span>
-        </div>
-      </div>
-      <div class="sk">
-        <div class="sk-t"><span class="en">Data</span><span class="es">Datos</span></div>
-        <div class="chips">
-          <span class="chip">PostgreSQL</span><span class="chip">SQL Server</span>
-          <span class="chip">MySQL</span><span class="chip">Redis</span>
-        </div>
-      </div>
-      <div class="sk">
-        <div class="sk-t"><span class="en">Cloud & AI</span><span class="es">Cloud e IA</span></div>
-        <div class="chips">
-          <span class="chip">AWS S3</span><span class="chip">AWS Lambda</span>
-          <span class="chip">Azure AI OCR</span><span class="chip">Google Drive API</span>
-          <span class="chip">Claude Code</span><span class="chip">GitHub Copilot</span>
-        </div>
-      </div>
-      <div class="sk">
-        <div class="sk-t"><span class="en">Practices</span><span class="es">Prácticas</span></div>
-        <div class="chips">
-          <span class="chip">Clean Code</span><span class="chip">Design Patterns</span>
-          <span class="chip">OOP</span><span class="chip">Agile / Scrum</span><span class="chip">Git</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<hr>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="sec">
-    <p class="lbl rev"><span class="en">Get in touch</span><span class="es">Contacto</span></p>
-    <h2 class="rev"><span class="en">Let's build something <span class="ac">real.</span></span><span class="es">Construyamos algo <span class="ac">real.</span></span></h2>
-    <div class="ct-g">
-      <div class="rev">
-        <p class="ct-txt en">I'm open to remote tech leadership roles and freelance projects. If you have a business problem that needs software built right — not a template — let's talk.</p>
-        <p class="ct-txt es">Estoy abierto a roles remotos de liderazgo técnico y a proyectos freelance. Si tienes un problema de negocio que necesita software bien construido, no una plantilla, hablemos.</p>
-        <p class="ct-txt en">I respond within 24 hours.</p>
-        <p class="ct-txt es">Respondo en menos de 24 horas.</p>
-        <a href="mailto:cruzfabian292@gmail.com" class="btn-p" style="margin-top:1.25rem;display:inline-flex">
-          <span class="en">Send an email →</span><span class="es">Enviar email →</span>
-        </a>
-      </div>
-      <div class="ct-links rev">
-        <a href="mailto:cruzfabian292@gmail.com" class="clink">
-          <div class="cicon">@</div>
-          <div class="cbody"><strong>Email</strong><span>cruzfabian292@gmail.com</span></div>
-        </a>
-        <a href="https://linkedin.com/in/fabianangelescs" target="_blank" class="clink">
-          <div class="cicon">in</div>
-          <div class="cbody"><strong>LinkedIn</strong><span>/fabianangelescs</span></div>
-        </a>
-        <a href="https://github.com/FabianAngelesCS" target="_blank" class="clink">
-          <div class="cicon">{}</div>
-          <div class="cbody"><strong>GitHub</strong><span>FabianAngelesCS</span></div>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <p>Fabián Ángeles Cruz Silva · <a href="https://github.com/FabianAngelesCS">FabianAngelesCS</a> · Oaxaca, México</p>
-  <a href="#" class="back">↑ <span class="en">back to top</span><span class="es">volver arriba</span></a>
-</footer>
+</main>
 
 <script>
+// Language. Spanish is the default; English only when the visitor chose it or the link asks with ?lang=en.
+{
   // localStorage can be unavailable (private mode, blocked storage); never let it break the page.
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch {} },
   };
+  const META = {
+    es: { title: document.title, description: document.querySelector('meta[name=description]').content },
+    en: { title: 'Fabián Ángeles Cruz Silva, Tech Lead', description: 'Tech Lead at Dynofleet. I lead teams that build with AI without letting go of quality. Python and .NET. Remote from Oaxaca, Mexico.' },
+  };
+  const button = document.getElementById('lang');
+  const texts = [...document.querySelectorAll('[data-en]')].map((el) => ({ el, es: el.textContent, en: el.dataset.en }));
+  const labels = [...document.querySelectorAll('[data-en-label]')].map((el) => ({ el, es: el.getAttribute('aria-label'), en: el.dataset.enLabel }));
 
-  const html = document.documentElement;
-  const btn  = document.getElementById('thm-btn');
-  let dark   = store.get('theme') === 'dark';
+  const setLang = (lang) => {
+    const other = lang === 'es' ? 'en' : 'es';
+    document.documentElement.lang = lang;
+    document.title = META[lang].title;
+    document.querySelector('meta[name=description]').content = META[lang].description;
+    for (const t of texts) t.el.textContent = t[lang];
+    for (const l of labels) l.el.setAttribute('aria-label', l[lang]);
+    button.textContent = other.toUpperCase();
+    button.lang = other;
+    button.setAttribute('aria-label', other === 'en' ? 'Switch to English' : 'Cambiar a español');
+  };
+  button.addEventListener('click', () => {
+    const next = document.documentElement.lang === 'es' ? 'en' : 'es';
+    store.set('lang', next);
+    setLang(next);
+  });
+  const asked = new URLSearchParams(location.search).get('lang');
+  if ((['es', 'en'].includes(asked) ? asked : store.get('lang')) === 'en') setLang('en');
+}
+</script>
 
-  function applyTheme() {
-    html.setAttribute('data-theme', dark ? 'dark' : 'light');
-    btn.textContent = dark ? '◑' : '☀';
+<script>
+// Woven art. Every canvas names its piece in data-art: ART pieces are still cloth, LIVE pieces move.
+{
+const WIDE = 860;
+const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const K = Object.fromEntries(Object.entries({
+  ink: '#170A18', plum: '#3A1140', wine: '#7A1033', red: '#C2183F', coral: '#F0603F', gold: '#F5A81C', sun: '#FFD77A',
+  pink: '#F08FA6', blue: '#2E3B9E', sky: '#6C86D9', deep: '#1C1F57', green: '#3F7F6B', leaf: '#7FB08A', wool: '#F6E9E2',
+}).map(([k, v]) => [k, rgb(v)]));
+const DYES = [K.red, K.coral, K.gold, K.pink, K.blue, K.sky, K.green, K.wool, K.wine, K.sun];
+const css = (c, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
+const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const tone = (c, d) => c.map((v) => Math.max(0, Math.min(255, v + d * 255)));
+const hash = (a, b = 0) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };
+const ease = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+// Picks a colour from a ramp, dithered so bands interlock like dyed wool.
+const ramp = (list, t, c, r) => list[Math.max(0, Math.min(list.length - 1, Math.floor(t * list.length + (hash(c >> 1, r) - 0.5) * 0.95)))];
+
+// An agave: pointed leaves fanned around a base point. 0 is outside; 1 and 2 are leaf shades.
+const agave = (x, y, R) => {
+  const r = Math.hypot(x, y), a = Math.atan2(x, -y);
+  if (r > R || Math.abs(a) > 1.75) return 0;
+  const k = a / 0.39, off = Math.abs(k - Math.round(k)) * 2;
+  return off < 0.95 * (1 - r / R) + 0.1 ? (k > Math.round(k) ? 2 : 1) : 0;
+};
+const land = (night) => (u, v, c, r, asp) => {
+  const x = u * asp;
+  const h1 = 0.56 - 0.1 * Math.sin(x * 2.6 + 0.6) - 0.035 * Math.sin(x * 7.3);
+  const h2 = 0.65 - 0.07 * Math.sin(x * 3.4 + 2.7) - 0.02 * Math.sin(x * 11);
+  const h3 = 0.73 - 0.035 * Math.sin(x * 2.2 + 4.4);
+  if (v > h3) {
+    const rows = [[0.8, 0.07], [0.89, 0.105], [1.01, 0.16]];
+    for (let i = 2; i >= 0; i--) {
+      const [by, R] = rows[i], gap = R * 2.15, px = x + i * gap * 0.37;
+      const s = agave(px - (Math.floor(px / gap) + 0.5) * gap, v - by, R);
+      if (s && v < by + R * 0.2) return s === 2 ? (night ? K.sky : K.leaf) : (night ? K.blue : K.green);
+    }
+    const f = Math.sin((x - asp * 0.5) / (v - h3 + 0.09) * 5);
+    return night ? (f > 0 ? K.deep : K.ink) : (f > 0.2 ? K.red : K.wine);
   }
-  function toggleTheme() { dark = !dark; store.set('theme', dark ? 'dark' : 'light'); applyTheme(); }
-  applyTheme();
-
-  function setLang(l) {
-    document.body.classList.toggle('lang-es', l === 'es');
-    document.documentElement.lang = l;
-    document.getElementById('btn-en').classList.toggle('on', l === 'en');
-    document.getElementById('btn-es').classList.toggle('on', l === 'es');
-    store.set('lang', l);
+  if (v > h2) return Math.sin((v - h2) * 190) > 0.45 ? (night ? K.plum : K.red) : (night ? K.deep : K.plum);
+  if (v > h1) return Math.sin((v - h1) * 150) > 0.5 ? (night ? K.blue : K.sky) : (night ? K.deep : K.blue);
+  const sx = x - asp * (night ? 0.76 : 0.56), sy = v - (night ? 0.3 : 0.36), d = Math.hypot(sx, sy), R = night ? 0.15 : 0.2;
+  if (d < R) {
+    if (night) return Math.hypot(sx + 0.06, sy + 0.03) < R * 0.86 ? K.deep : K.wool;
+    return d < R * 0.55 ? K.wool : d < R * 0.8 ? K.sun : K.gold;
   }
-  // Spanish is the default; English only when the visitor chose it.
-  if (store.get('lang') === 'en') setLang('en');
+  if (night) {
+    if (v > 0.1 && hash(c, r * 3) > 0.993) return K.sun;
+    return ramp([K.ink, K.ink, K.ink, K.deep, K.deep, K.plum, K.wine], v / 0.6, c, r);
+  }
+  if (Math.abs(Math.sin(Math.atan2(sy, sx) * 11)) > 0.9 && d > R * 1.12 && d < R * 1.6) return K.sun;
+  return ramp([K.deep, K.blue, K.plum, K.wine, K.red, K.coral, K.gold], v / 0.56, c, r);
+};
 
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach((e, i) => {
-      if (e.isIntersecting) {
-        setTimeout(() => e.target.classList.add('in'), i * 65);
-        obs.unobserve(e.target);
+const DIGITS = { 3: '1111000001011100000111110', 5: '1111110000111100000111110', 0: '0111010001100011000101110', 4: '1000110001111110000100001', '-': '0000000000011100000000000' };
+const ART = {
+  numero(u, v, c, r, asp, cols, rows) {
+    const k = Math.max(1, Math.floor(cols * 0.9 / 41)), kr = Math.round(k * 3);
+    const x = Math.floor((c - (cols - 41 * k) / 2) / k), y = Math.floor((r - (rows - 5 * kr) / 2) / kr);
+    if (x >= 0 && x < 41 && y >= 0 && y < 5 && x % 6 < 5 && DIGITS['350-450'[Math.floor(x / 6)]][y * 5 + x % 6] === '1') return y < 2 ? K.sun : y < 4 ? K.gold : K.coral;
+    const d = Math.abs(v - 0.5) * 2 + Math.sin(u * asp * 9) * 0.07;
+    return ramp([K.wine, K.wine, K.wine, K.red, K.plum, K.deep, K.blue, K.sky], Math.abs(d) * 0.98, c, r);
+  },
+  roles(u, v, c, r, asp) {
+    const i = Math.min(3, Math.floor(u * 4)), x = (u * 4 - i - 0.5) * asp / 4, top = [0.36, 0.25, 0.42, 0.3][i];
+    const skin = [[168, 98, 58], [122, 64, 40], [201, 138, 75], [146, 80, 48]][i], coat = [K.red, K.blue, K.green, K.coral][i];
+    if (Math.hypot(x, v - top) < asp / 12) return v < top - asp / 40 ? K.ink : skin;
+    const b = top + asp / 11, wide = asp / 8.2 * ease(b - 0.02, b + 0.12, v);
+    if (v > b && Math.abs(x) < wide) return Math.sin((v - b) * 60 + Math.abs(x) * 60) > 0.55 ? mix(coat, K.wool, 0.65) : coat;
+    return ramp([K.gold, K.coral, K.red, K.wine, K.plum, K.plum], v * 1.1, c, r);
+  },
+  modulos(u, v, c, r, asp) {
+    const i = Math.min(2, Math.floor(v * 3)), x = (u - 0.5) * asp, y = (v * 3 - i - 0.5) / 3;
+    const [bg, a, b] = [[K.gold, K.red, K.wool], [K.deep, K.pink, K.gold], [K.coral, K.deep, K.sun]][i];
+    const dx = x - Math.round(x / 0.3) * 0.3, d = Math.hypot(dx, y), t = Math.atan2(y, dx);
+    if (d < 0.03) return b;
+    if (d < 0.135 * (0.5 + 0.5 * Math.abs(Math.cos(t * 4)))) return a;
+    return Math.abs(y) > 0.15 ? a : bg;
+  },
+  ojo(u, v, c, r, asp) {
+    const x = (u - 0.5) * asp, y = v - 0.5, half = asp * 0.44, lid = 0.2 * (1 - (x / half) ** 2), d = Math.hypot(x, y);
+    if (Math.abs(x) < half && Math.abs(y) < lid) {
+      if (d < 0.055) return K.ink;
+      if (d < 0.16) return Math.sin(Math.atan2(y, x) * 14) > 0 ? K.gold : K.coral;
+      return d < 0.18 ? K.deep : K.wool;
+    }
+    const e = Math.abs(y) - Math.max(lid, -0.12);
+    return [K.red, K.ink, K.pink, K.wine, K.blue, K.deep][Math.floor(Math.max(0, e) * 17 + hash(c >> 1, r) * 0.35) % 6];
+  },
+  noche: land(true),
+};
+
+// Fills a box with stitches, asking fn for the colour of each one.
+function weave(g, W, H, fn, fringe = 0, s = 1) {
+  const cw = 6 * s, ch = 3.6 * s, cols = Math.ceil(W / cw), h = H - fringe, rows = Math.ceil(h / ch);
+  g.save(); g.beginPath(); g.rect(0, 0, W, h); g.clip();
+  g.fillStyle = css(K.ink); g.fillRect(0, 0, W, h);
+  for (let r = 0; r < rows; r++) for (let c = -1; c <= cols; c++) {
+    const o = r % 2 ? cw / 2 : 0, x = c * cw + o, y = r * ch;
+    const col = fn(x / W, r / rows, c, r, W / h, cols, rows), j = (hash(c, r) - 0.5) * 0.11 + (hash(r, 9) - 0.5) * 0.05;
+    g.fillStyle = css(tone(col, j - 0.05)); g.fillRect(x, y, cw - 0.7, ch - 0.5);
+    g.fillStyle = css(tone(col, j + 0.07)); g.fillRect(x + cw * 0.18, y + ch * 0.12, cw * 0.55, ch * 0.34);
+  }
+  g.restore();
+  for (let c = 0; fringe && c < cols; c++) {
+    const x = c * cw + 2, l = fringe * (0.65 + hash(c, 4) * 0.35);
+    g.strokeStyle = css(tone(K.wool, -0.1 * hash(c, 2)), 0.9); g.lineWidth = 1.5 * s;
+    g.beginPath(); g.moveTo(x, h); g.quadraticCurveTo(x + 2, h + l / 2, x + (hash(c, 7) - 0.5) * 7, h + l); g.stroke();
+  }
+}
+// A strand of wool: a dark bed first, so crossings read as over and under.
+const strand = (g, p, colour, w) => {
+  g.lineWidth = w + 1.8; g.strokeStyle = 'rgba(23,10,24,.75)'; g.stroke(p);
+  g.lineWidth = w; g.strokeStyle = colour; g.stroke(p);
+};
+
+const LIVE = {
+  telar(g, W, H, s) {
+    const wide = W > WIDE, X = W * (wide ? 0.56 : 0.46), day = land(false), asp = (W - X) / H;
+    const layer = (w) => {
+      const cv = document.createElement('canvas'); cv.width = w * s; cv.height = H * s;
+      const c = cv.getContext('2d'); c.scale(s, s);
+      return [cv, c];
+    };
+    const [cloth, clothCtx] = layer(W - X), [knot, knotCtx] = layer(X);
+    weave(clothCtx, W - X, H, day);
+    const kx = W * (wide ? 0.24 : 0.19), ky = H * (wide ? 0.245 : 0.48), R = wide ? Math.min(W * 0.17, H * 0.2) : W * 0.17;
+    const n = wide ? 118 : 70;
+    const T = Array.from({ length: n }, (_, i) => {
+      const q = (k) => hash(i + 1, k), y = (i + 0.5) / n * H, grad = g.createLinearGradient(kx, 0, X, 0);
+      grad.addColorStop(0.25, css(DYES[Math.floor(q(1) * DYES.length)])); grad.addColorStop(1, css(tone(day(0, y / H, 0, i, asp), 0.08)));
+      return { y, grad, i, amp: 0, w: 1.3 + q(2) * 1.5, f: q(3) * 6.28, e: q(4) * 6.28, m: 1 + Math.floor(q(5) * 3), r: 0.45 + q(6) * 0.6, o: q(7) * 6.28 };
+    }).sort((a, b) => hash(a.i, 8) - hash(b.i, 8));
+    // The knot is drawn once. Each thread keeps the point and heading where it leaves.
+    for (const t of T) {
+      const p = new Path2D(), size = R * 0.78 * t.r, steps = 46, span = 9.4;
+      const at = (a) => {
+        const ex = Math.cos(a) + 0.42 * Math.sin(a * (t.m + 1) + t.e), ey = Math.sin(a + t.f * 0.3) + 0.42 * Math.cos(a * t.m + t.f);
+        return [kx + size * (ex * Math.cos(t.o) - ey * Math.sin(t.o)), ky + size * (ex * Math.sin(t.o) + ey * Math.cos(t.o))];
+      };
+      for (let k = 0; k <= steps; k++) p.lineTo(...at(t.f + k / steps * span));
+      strand(knotCtx, p, t.grad, t.w);
+      const [x1, y1] = at(t.f + span), [x0, y0] = at(t.f + span - 0.05);
+      // Low threads run level first and drop late, so they clear the text under the knot.
+      const low = wide ? ease(ky, H * 0.75, t.y) : 0;
+      t.from = [x1, y1];
+      t.c1 = [x1 + (x1 - x0) * 8 + R * 0.3 + (X - x1) * 0.55 * low, Math.min(y1 + (y1 - y0) * 8 * (1 - low), wide ? ky + R * 0.5 : H)];
+      t.c2x = X - W * (wide ? 0.13 - 0.06 * low : 0.16);
+    }
+    return {
+      pluck(x, y) { if (x > kx && x < X) for (const t of T) if (Math.abs(t.y - y) < 46) t.amp = 15; },
+      draw(time) {
+        g.clearRect(0, 0, W, H);
+        g.drawImage(knot, 0, 0, X, H);
+        for (const t of T) {
+          const p = new Path2D(), sway = Math.sin(time * 0.0007 + t.f) * 9, hum = t.amp * Math.sin(time * 0.03 + t.f);
+          t.amp *= 0.955;
+          p.moveTo(...t.from);
+          p.bezierCurveTo(t.c1[0], t.c1[1] + sway, t.c2x, t.y + sway + hum, X + 3, t.y);
+          strand(g, p, t.grad, t.w);
+        }
+        g.drawImage(cloth, X, 0, W - X, H);
+      },
+    };
+  },
+  peines(g, W, H) {
+    const n = 72, mid = H / 2, spread = H * 0.36, combs = [0, 1, 2, 3].map((k) => W * (0.14 + k * 0.235));
+    const T = Array.from({ length: n }, (_, i) => ({ lane: (i + 0.5) / n * 2 - 1, f: hash(i, 1) * 6.28, e: hash(i, 2) * 6.28, c: DYES[Math.floor(hash(i, 3) * 7)], done: [K.pink, K.coral, K.gold, K.sky][Math.floor(i / n * 4)], w: 1.4 + hash(i, 4) * 1.2 }));
+    for (const t of T) { t.grad = g.createLinearGradient(0, 0, W, 0); t.grad.addColorStop(0.1, css(t.c)); t.grad.addColorStop(0.85, css(t.done)); }
+    const mess = (x) => combs.reduce((m, c, k) => m - [0.34, 0.28, 0.23, 0.15][k] * ease(c - W * 0.06, c + W * 0.02, x), 1);
+    const points = Array.from({ length: 61 }, (_, k) => ({ x: k / 60 * W, m: Math.max(0, mess(k / 60 * W)), q: k / 60 * 14 }));
+    return { draw(time) {
+      g.clearRect(0, 0, W, H);
+      for (const t of T) {
+        const p = new Path2D(), z = time * 0.00035;
+        for (const { x, m, q } of points) {
+          const wild = Math.sin(q * 0.9 + t.f + z) * 0.75 + Math.sin(q * 1.9 + t.e - z) * 0.45;
+          p.lineTo(x, mid + spread * (t.lane * (1 - m) + wild * m));
+        }
+        strand(g, p, t.grad, t.w);
       }
-    });
-  }, { threshold: 0.08 });
-  document.querySelectorAll('.rev').forEach(el => obs.observe(el));
+      for (const c of combs) {
+        const top = mid - H * 0.43, h = H * 0.86, bw = Math.max(16, W * 0.022);
+        g.fillStyle = 'rgba(23,10,24,.45)'; g.fillRect(c - bw / 2 + 5, top + 5, bw, h);
+        g.fillStyle = css(K.wool, 0.92);
+        for (let k = 0; k < 4; k++) g.fillRect(c - bw / 2 + k * (bw - 2) / 3, top, 2, h);
+        for (const y of [top - 4, top + h - 8]) { g.fillStyle = '#C98A4B'; g.fillRect(c - bw / 2 - 5, y, bw + 10, 12); g.fillStyle = '#EBB679'; g.fillRect(c - bw / 2 - 5, y, bw + 10, 3); }
+      }
+    } };
+  },
+  hilo(g, W, H) {
+    const cols = [K.gold, K.coral, K.pink, K.red, K.sky, K.green, K.wool];
+    return { draw(time) {
+      g.clearRect(0, 0, W, H);
+      for (let s = 0; s < 5; s++) {
+        const p = new Path2D();
+        for (let y = 0; y <= H; y += 5) {
+          const pinch = 1 - Math.abs(Math.sin((y / H * 7) % 1 * Math.PI)) ** 6;
+          p.lineTo(W / 2 + Math.sin(y * 0.035 + s * 1.26 + time * 0.0004) * 14 * pinch, y);
+        }
+        strand(g, p, css(cols[(s * 2) % 7]), 2.2);
+      }
+      g.lineCap = 'round';
+      for (let i = 0; i < 7; i++) for (let k = -3; k <= 3; k++) {
+        const y = (i + 0.5) / 7 * H + k * 3.4, p = new Path2D(), w = 13 * Math.sqrt(1 - (k / 4) ** 2);
+        p.moveTo(W / 2 - w, y + 2); p.quadraticCurveTo(W / 2, y - 4, W / 2 + w, y + 2);
+        strand(g, p, css(tone(cols[i], -k * 0.03)), 3.2);
+      }
+    } };
+  },
+};
+
+const live = new Map(), seen = new Set();
+
+const setup = (cv) => {
+  const W = cv.clientWidth, H = cv.clientHeight, name = cv.dataset.art;
+  if (!W || !H) return;
+  // Moving pieces repaint all the time, so they settle for a lower resolution.
+  const s = Math.min(LIVE[name] ? 1.5 : 2, window.devicePixelRatio || 1);
+  cv.width = W * s; cv.height = H * s;
+  const g = cv.getContext('2d');
+  g.scale(s, s);
+  if (LIVE[name]) { live.set(cv, LIVE[name](g, W, H, s)); live.get(cv).draw(0); return; }
+  const big = name === 'noche' || name === 'numero';
+  weave(g, W, H, ART[name], big ? 0 : 26, name === 'numero' ? W / 822 : big ? 1 : 0.8);
+};
+
+const sizes = new ResizeObserver((entries) => entries.forEach((e) => setup(e.target)));
+const views = new IntersectionObserver((entries) => entries.forEach((e) => seen[e.isIntersecting ? 'add' : 'delete'](e.target)));
+document.querySelectorAll('canvas').forEach((cv) => { sizes.observe(cv); views.observe(cv); });
+
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const hero = document.querySelector('.hero'), loom = hero.querySelector('canvas');
+  hero.addEventListener('pointermove', (e) => {
+    const b = loom.getBoundingClientRect();
+    live.get(loom)?.pluck(e.clientX - b.left, e.clientY - b.top);
+  });
+  // Up to 30 frames a second, only for the pieces on screen. Slow machines get fewer frames, not a stuck page.
+  let last = 0, wait = 32;
+  const tick = (t) => {
+    requestAnimationFrame(tick);
+    if (t - last < wait) return;
+    last = t;
+    const start = performance.now();
+    for (const cv of seen) live.get(cv)?.draw(t);
+    wait = Math.max(32, (performance.now() - start) * 3);
+  };
+  requestAnimationFrame(tick);
+}
+}
 </script>
 </body>
 </html>
